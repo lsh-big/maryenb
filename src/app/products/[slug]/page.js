@@ -7,6 +7,7 @@ import { deliveryTerms, publicStoreProduct } from "../../../lib/sales-config";
 import { isVirtualDatabase } from "../../../lib/database-mode";
 import { getVirtualProducts } from "../../../lib/virtual-db";
 import { familyCode } from "../../../lib/product-market";
+import { storeCheckoutReady } from "../../../lib/payments";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +37,10 @@ export default async function ProductPage({ params }) {
   const primary = options.find(({ code }) => code === family) ?? product;
   const sizes = catalogOptions.length > 1
     ? catalogOptions.map((item) => options.find(({ slug }) => slug === item.slug) ??
-      { ...item, purchaseUnavailable: true, price: null, compareAtPrice: null, stock: 0 })
+      { ...item, isActive: false, purchaseUnavailable: true, price: null, compareAtPrice: null, stock: 0 })
     : [product];
 
   return <ProductDetail key={slug} product={serializeProduct(product)} sizes={sizes.map(serializeProduct)}
-    virtual={virtual} delivery={deliveryTerms(virtual)}
+    virtual={virtual} delivery={deliveryTerms(virtual)} checkoutReady={virtual || storeCheckoutReady()}
     reviewSlug={!virtual && Number.isInteger(primary.id) ? primary.slug : null} />;
 }

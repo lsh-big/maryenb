@@ -16,6 +16,10 @@ export function paymentReady(method) {
     && process.env.PAYMENT_RECONCILE_SECRET && process.env[paymentMethods[method]?.env] && configuredShippingFee() !== null);
 }
 
+export function storeCheckoutReady() {
+  return Object.keys(paymentMethods).some(paymentReady);
+}
+
 function paymentUrl(id) {
   return `https://api.portone.io/payments/${encodeURIComponent(id)}`;
 }

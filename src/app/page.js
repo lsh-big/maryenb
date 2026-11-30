@@ -10,6 +10,7 @@ import catalog from "../data/products.json";
 import { publicStoreProduct } from "../lib/sales-config";
 import { isVirtualDatabase } from "../lib/database-mode";
 import { getVirtualProducts } from "../lib/virtual-db";
+import { storeCheckoutReady } from "../lib/payments";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,11 @@ export default async function HomePage() {
       <section className="hero campaign">
         <div className="hero-copy">
           <h1>성분과 함량을 보고, <em>내 세럼을 고르세요.</em></h1>
-          <p className="hero-description">국내 판매 세럼 RNT·TNA5·NTZ20을 30ml와 60ml로 만나보세요.</p>
+          <p className="hero-description">레티놀·트라넥삼산·나이아신아마이드 세럼을 비교하고 30ml와 60ml 중 골라보세요.</p>
+        </div>
+        <div className="hero-actions">
+          <Link className="button button-dark" href="#products">국내 판매 세럼 보기</Link>
+          <Link className="hero-secondary" href="#compare">국내·해외 세럼 비교</Link>
         </div>
         <div className="hero-visual" id="brand-film">
           <Image
@@ -53,13 +58,9 @@ export default async function HomePage() {
           />
           <CampaignFilm />
         </div>
-        <div className="hero-actions">
-          <Link className="button button-dark" href="#products">국내 판매 세럼 보기</Link>
-          <Link className="hero-secondary" href="#compare">국내·해외 세럼 비교</Link>
-        </div>
       </section>
       <div className="section-shell shop-flow">
-        <ProductCollection products={products.map(serializeProduct)} />
+        <ProductCollection products={products.map(serializeProduct)} virtual={virtual} checkoutReady={virtual || storeCheckoutReady()} />
       </div>
       <RoutineGuide />
 
