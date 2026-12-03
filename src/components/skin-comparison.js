@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { ChevronsLeftRight, MoveHorizontal } from "lucide-react";
 import { skinExamples } from "../data/skin-examples";
 
-const views = [[100, "예시 A 전체"], [50, "반반 보기"], [0, "예시 B 전체"]];
+const views = [[100, "Before 전체"], [50, "반반 보기"], [0, "After 전체"]];
 
 export function SkinComparison({ code }) {
   const [position, setPosition] = useState(50);
@@ -30,16 +30,16 @@ export function SkinComparison({ code }) {
         <div className="skin-comparison-stage" style={{ "--reveal": `${position}%` }}>
           <div className="skin-portrait skin-portrait-b" aria-hidden="true"><Image {...portrait} alt="" /></div>
           <div className="skin-portrait skin-portrait-a" aria-hidden="true"><Image {...portrait} alt="" /></div>
-          {position >= 30 && <span className="skin-example-label skin-example-a" aria-hidden="true">예시 A</span>}
-          {position <= 70 && <span className="skin-example-label skin-example-b" aria-hidden="true">예시 B</span>}
+          {position >= 30 && <span className="skin-example-label skin-example-a" aria-hidden="true">Before</span>}
+          {position <= 70 && <span className="skin-example-label skin-example-b" aria-hidden="true">After</span>}
           {position > 0 && position < 100 && <div className="skin-comparison-divider" aria-hidden="true">
             <span><ChevronsLeftRight size={23} /></span>
           </div>}
           <input className="skin-comparison-range" type="range" min={0} max={100} step={1} value={position}
             onChange={(event) => setPosition(Number(event.target.value))} aria-label="가상 얼굴 이미지 비교 막대"
-            aria-valuetext={`화면에 예시 A ${position}%, 예시 B ${100 - position}% 표시`}
+            aria-valuetext={`화면에 Before ${position}%, After ${100 - position}% 표시`}
             aria-describedby={`${id}-notice ${id}-hint`} />
-          <span className="skin-image-notice">AI 생성 이미지 · 피부 고민 설명용</span>
+          <span className="skin-image-notice">AI 가상 비교 · 제품 사용 결과와 무관</span>
         </div>
         <div className="skin-comparison-controls">
           {views.map(([value, label]) => <button key={value} type="button" onClick={() => setPosition(value)}

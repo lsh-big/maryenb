@@ -18,14 +18,41 @@ async function fetchReviews(url, options) {
   return result;
 }
 
-export function ProductReviews({ slug, onCountChange }) {
-  return <section id="reviews" className="detail-chapter product-reviews" tabIndex={-1} aria-labelledby="reviews-title">
-    <h2 id="reviews-title">구매 후기</h2>
-    <ReviewPanel slug={slug} onCountChange={onCountChange} />
-  </section>;
+export function ProductReviews({ slug, productName, productSlug, dialogRef, openerRef, onCountChange }) {
+  useEffect(() => {
+    function openFromHash() {
+      const dialog = dialogRef.current;
+      if (window.location.hash === "#reviews" && dialog && !dialog.open) dialog.showModal();
+    }
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [dialogRef]);
+
+  function closeReviews() {
+    if (window.location.hash === "#reviews") {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+    openerRef.current?.focus({ preventScroll: true });
+  }
+
+  return <dialog ref={dialogRef} id="reviews" className="product-reviews" aria-labelledby="reviews-title"
+    onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }} onClose={closeReviews}>
+    <header className="product-reviews-header">
+      <div><h2 id="reviews-title">구매 후기</h2><p>{productName}</p></div>
+      <button className="review-dialog-close" type="button" aria-label="구매 후기 닫기" onClick={() => dialogRef.current.close()}>
+        <X size={22} aria-hidden="true" />
+      </button>
+    </header>
+    <div className="product-reviews-content">
+      {slug ? <ReviewPanel slug={slug} productSlug={productSlug} onCountChange={onCountChange} />
+        : <p>아직 등록된 구매 후기가 없습니다.</p>}
+    </div>
+  </dialog>;
 }
 
-function ReviewPanel({ slug, onCountChange }) {
+function ReviewPanel({ slug, productSlug, onCountChange }) {
   const { user, loading } = useAuth();
   const userId = user?.id;
   const endpoint = `/api/reviews/${encodeURIComponent(slug)}`;
@@ -109,7 +136,7 @@ function ReviewPanel({ slug, onCountChange }) {
     {error && <p role="alert">{error}</p>}
     {feedback && <p role="status">{feedback}</p>}
     {!data && !error && <p role="status">구매 후기를 불러오는 중입니다.</p>}
-    {data?.permission === "login" && <Link className="text-link" href={`/login?next=${encodeURIComponent(`/products/${slug}#reviews`)}`}>로그인하고 후기 쓰기</Link>}
+    {data?.permission === "login" && <Link className="text-link" href={`/login?next=${encodeURIComponent(`/products/${productSlug}#reviews`)}`}>로그인하고 후기 쓰기</Link>}
     {data?.permission === "purchase" && <p>이 상품의 결제가 확인되면 후기를 쓸 수 있습니다.</p>}
     {data?.permission === "written" && <div className="review-written">
       <p>이 상품에 남긴 후기가 있습니다.</p>
@@ -163,7 +190,7 @@ function ReviewPanel({ slug, onCountChange }) {
       <div className="review-photo-panel">
         <div className="review-photo-heading">
           <h3 id="review-photo-title">후기 사진</h3>
-          <button className="review-photo-close" type="button" aria-label="사진 닫기" onClick={() => photoDialog.current.close()}>
+          <button className="review-dialog-close" type="button" aria-label="사진 닫기" onClick={() => photoDialog.current.close()}>
             <X size={22} aria-hidden="true" />
           </button>
         </div>

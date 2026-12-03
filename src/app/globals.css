@@ -162,7 +162,6 @@ button { color: inherit; font: inherit; }
 .empty-products p { margin: 0; color: var(--ink); }
 .empty-products span { font-size: 11px; }
 
-.ingredient-note { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; padding: 82px max(36px, calc((100vw - 1200px) / 2)); background: #f3f1ec; }
 .ingredient-copy h2 { margin: 0; font-size: clamp(29px, 3.2vw, 40px); font-weight: 500; letter-spacing: -.07em; line-height: 1.4; }
 .ingredient-copy h2 em { color: var(--rose); font-family: var(--serif); font-weight: 400; }
 .ingredient-copy > p:last-child { color: var(--muted); font-size: 11px; line-height: 1.8; }
@@ -299,7 +298,6 @@ button { color: inherit; font: inherit; }
 
 
 
-  .ingredient-note { grid-template-columns: 1fr; gap: 25px; padding: 55px 22px; }
   .ingredient-row { grid-template-columns: 80px 1fr; min-height: 54px; font-size: 11px; }
   .ingredient-row strong { font-size: 12px; }
   .detail-shell, .cart-shell { width: calc(100% - 36px); padding-top: 29px; }
@@ -340,7 +338,6 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 
 
 .product-art { background:#f7efed; }
-.ingredient-note { background:#f6e9ed; }
 .detail-ingredients { background:#fff5f6; border-color:var(--line); border-radius:16px; }
 .order-summary { background:#f8ecf0; border:1px solid var(--line); border-radius:22px; }
 .checkout-shell { width:min(1120px,calc(100% - 48px)); margin:auto; padding:64px 0 100px; }
@@ -557,6 +554,52 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .shop-flow h2 { margin:0 0 16px; font-size:clamp(26px, 4vw, 40px); letter-spacing:-.045em; line-height:1.25; }
 .one-bottle { margin-block:clamp(40px, 8vw, 105px); padding:clamp(20px, 4vw, 46px); background:#fffdf8; border:1px solid var(--line); border-radius:22px; }
 .one-bottle p,.serum-facts p { color:var(--muted); line-height:1.65; }
+.serum-pair-section { margin-block:clamp(40px, 8vw, 105px); scroll-margin-top:110px; }
+.serum-pair-section > p { color:var(--muted); line-height:1.65; }
+.serum-pair-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,2vw,16px); margin:12px 0 0; padding:0; list-style:none; }
+.serum-pair-product { display:grid; gap:8px; border-radius:8px; font-size:.875rem; line-height:1.45; overflow-wrap:anywhere; }
+.serum-pair-product:hover strong { text-decoration:underline; text-underline-offset:3px; }
+.serum-pair-product .product-art { aspect-ratio:4/3; border-radius:8px; }
+.serum-pair-product .product-art img { padding:5%; }
+.serum-pair-product .product-art-caption { display:none; }
+.serum-pair-timing { display:block; margin-top:4px; color:var(--muted); font-size:.8125rem; }
+.serum-pair > .text-link { margin-top:8px; }
+.combination-heading { margin-bottom:clamp(22px,4vw,40px); }
+.combination-heading p { margin:0 0 8px; color:var(--rose); font-weight:700; }
+.combination-heading h1 { margin:0; font-size:clamp(1.85rem,4vw,3.1rem); letter-spacing:-.05em; word-break:keep-all; }
+.combination-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,300px); gap:clamp(20px,4vw,48px); align-items:start; }
+.combination-layout h2 { margin:0 0 16px; font-size:clamp(1.15rem,2.5vw,1.5rem); }
+.combination-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,2vw,20px); }
+.combination-product { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fffdf8; }
+.combination-product .product-art { aspect-ratio:4/3; background:var(--product-wash); }
+.combination-product-copy { padding:clamp(10px,2vw,20px); }
+.combination-product h3 { margin:0; font-size:clamp(.95rem,2vw,1.2rem); }
+.combination-product p { margin:6px 0 14px; color:var(--muted); font-size:.875rem; }
+.combination-product fieldset { border:0; padding:0; margin:0 0 12px; min-width:0; }
+.combination-product legend { padding:0; margin-bottom:6px; font-size:.875rem; font-weight:700; }
+.combination-options { display:flex; flex-wrap:wrap; gap:6px; }
+.combination-options label { position:relative; cursor:pointer; }
+.combination-options input { position:absolute; inset:0; opacity:0; cursor:pointer; margin:0; }
+.combination-options label span { display:grid; place-content:center; gap:2px; min-height:44px; padding:4px 9px; border:1px solid var(--line); border-radius:8px; font-weight:600; }
+.combination-options input:checked + span { border-color:var(--product-accent); background:var(--product-wash); }
+.combination-options input:focus-visible + span { outline:2px solid var(--ink); outline-offset:2px; }
+.combination-options small,.combination-summary small { color:var(--muted); font-size:.75rem; }
+.combination-comparison { margin-top:clamp(24px,5vw,48px); }
+.combination-comparison p,.combination-summary p { color:var(--muted); line-height:1.6; }
+.combination-comparison .combination-retinol { margin-top:0; }
+.combination-summary { position:sticky; top:110px; border:1px solid var(--line); border-radius:16px; background:#fffdf8; padding:clamp(16px,2vw,22px); }
+.combination-summary dl { display:grid; gap:10px; margin:0 0 16px; }
+.combination-summary dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.combination-summary dd { margin:0; text-align:right; }
+.combination-summary dd small { display:block; }
+.combination-subtotal { padding-top:10px; border-top:1px solid var(--line); font-weight:700; }
+.combination-summary > p,.combination-summary [role="status"] { font-size:.875rem; }
+.combination-summary .button { width:100%; white-space:normal; }
+.combination-summary .button:disabled { opacity:.55; cursor:default; }
+@media (max-width:760px) {
+  .combination-layout { grid-template-columns:minmax(0,1fr); }
+  .combination-summary { position:static; }
+}
 .routine-result-heading { margin:20px 0 12px; }
 .routine-result-heading:empty { margin:0; }
 .routine-result-heading h3 { margin:0; font-size:clamp(16px, 3vw, 20px); }
@@ -567,7 +610,8 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .routine-options label:has(:checked) { background:#f4e4ea; border-color:var(--rose); box-shadow:inset 0 0 0 1px var(--rose); font-weight:650; }
 .routine-options input { margin:0; accent-color:var(--rose); }
 .routine-reset { min-height:44px; padding-inline:16px; border:1px solid var(--line); background:transparent; color:var(--rose); }
-.serum-facts-grid,.candidate-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.serum-facts-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.candidate-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .serum-facts { padding:clamp(10px, 2vw, 20px); border-radius:16px; border:1px solid var(--line); background:#fffaf2; }
 .serum-facts .serum-code { display:inline-block; margin:0 0 8px; }
 .serum-facts .serum-ingredients { display:grid; gap:3px; }
@@ -588,6 +632,24 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .candidate-action .button { min-height:44px; padding-inline:14px; }
 .candidate-shared-usage { font-size:.875rem; }
 .shop-flow .products-section { padding:clamp(28px,5vw,72px) 0 0; }
+.ingredient-note {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  align-items:start;
+  gap:clamp(16px,4vw,52px);
+  margin-top:clamp(20px,3.2vw,38px);
+  padding-block:clamp(16px,2.8vw,32px);
+  border-block:1px solid var(--line);
+}
+.shop-flow .ingredient-note h2 { margin:0 0 4px; font-size:clamp(1.15rem,2.4vw,1.75rem); word-break:keep-all; }
+.ingredient-note p { margin:0; color:var(--muted); line-height:1.6; word-break:keep-all; }
+.ingredient-note .ingredient-note-source { font-size:.8125rem; }
+.ingredient-note .ingredient-note-subtitle { margin-bottom:4px; color:var(--ink); font-weight:600; }
+.ingredient-note-description { max-width:58ch; }
+.ingredient-note-description .text-link { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:640px) {
+  .ingredient-note { grid-template-columns:minmax(0,1fr); gap:12px; }
+}
 .detail-layout { align-items:start; }
 .detail-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .detail-actions .detail-add { min-height:48px; padding-inline:10px; }
@@ -635,10 +697,7 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .product-price del { color:var(--muted); font-size:.75rem; }
 .product-sales-note { margin:0; color:var(--muted); font-size:.8125rem; }
 
-.anc-comparison { margin-bottom:18px; padding:clamp(12px, 3vw, 24px); border:1px solid var(--line); border-radius:18px; background:#fffdf8; }
-.anc-comparison > h4 { margin:0 0 8px; font-size:clamp(17px, 3vw, 23px); }
-.anc-comparison > p { margin:0 0 14px; line-height:1.65; color:var(--muted); }
-.anc-comparison > .guide-footnote { margin:12px 0 0; }
+.overseas-lineup > .guide-footnote { margin:12px 0 0; }
 .serum-comparison .comparison-tabs { flex-wrap:nowrap; margin:14px 0 20px; }
 .serum-comparison .comparison-tabs button,
 .serum-comparison .comparison-levels button { min-height:44px; padding:7px 14px; font-size:.875rem; }
@@ -698,15 +757,15 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .product-card .product-art img { padding:7% 11%; }
 .product-volume { margin:0; font-size:.875rem; color:var(--muted); }
 .card-detail-link { justify-self:start; margin-top:4px; color:var(--rose); font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
-.detail-image-stage { border-radius:8px; overflow:hidden; background:radial-gradient(ellipse at 35% 16%,#fffdf5,var(--product-wash,#f6e9ed) 82%); }
+.detail-image-stage { padding:clamp(6px,1.4vw,18px); border-radius:14px; overflow:hidden; background:radial-gradient(ellipse at 35% 16%,#fffdf5,var(--product-wash,#f6e9ed) 82%); }
 .detail-image-stage::before { display:none; }
 .detail-image-stage .product-art { background:transparent; }
 .detail-image-stage .product-art-caption { display:none; }
-.detail-image-stage .detail-art img { padding:2% 8%; filter:drop-shadow(12px 10px 10px #63374c24); }
+.detail-image-stage .detail-art img { padding:0; filter:drop-shadow(12px 10px 10px #63374c24); }
 .detail-thumbnail { width:58px; border-radius:3px; overflow:hidden; }
 .detail-code { margin:0 0 10px; font-size:.875rem; font-weight:700; color:var(--rose); }
 .detail-copy h1 { font-size:clamp(1.75rem,4vw,3.25rem); line-height:1.15; word-break:keep-all; }
-.detail-intro { font-size:1rem; line-height:1.65; color:var(--muted); word-break:keep-all; }
+.detail-intro { margin:10px 0 0; font-size:clamp(1rem,1.8vw,1.25rem); font-weight:600; line-height:1.55; color:var(--muted); word-break:keep-all; }
 .detail-quick-facts { display:grid; gap:8px; margin:16px 0 20px; padding-inline-start:12px; border-inline-start:2px solid var(--line); font-size:.875rem; line-height:1.5; }
 .detail-quick-facts > div { display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:8px; }
 .detail-quick-facts dt { color:var(--muted); }
@@ -715,12 +774,61 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-price { flex-wrap:wrap; padding-bottom:4px; border-bottom:0; }
 .detail-price strong { font-size:1.55rem; }
 .detail-price-status { color:var(--muted); font-size:.875rem; }
+.detail-review-button {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  margin-inline-start:auto;
+  padding:0 4px;
+  border:0;
+  background:transparent;
+  color:var(--rose);
+  font-size:.875rem;
+  font-weight:600;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.detail-review-button:hover { text-decoration:underline; text-underline-offset:4px; }
+.detail-market-note ~ .detail-review-button { margin-inline-start:12px; }
 .detail-purchase-links { display:flex; align-items:center; flex-wrap:wrap; gap:2px 16px; color:var(--muted); font-size:.875rem; }
 .detail-purchase-links a { display:inline-flex; align-items:center; min-height:44px; font-size:inherit; }
 .detail-purchase .detail-quantity { margin-top:4px; padding-block:8px; }
 .detail-purchase .detail-selected-total { padding-block:8px 12px; }
 .detail-purchase-note { margin:10px 0 0; color:var(--muted); font-size:.875rem; line-height:1.5; }
-.detail-editorial-layout { margin-top:clamp(40px,8vw,100px); }
+.detail-formula {
+  display:grid;
+  margin-top:clamp(28px,5vw,64px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fffdf8;
+  scroll-margin-top:22px;
+}
+.detail-formula:has(.detail-formula-image) { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+.detail-formula-image {
+  display:grid;
+  align-content:center;
+  padding:clamp(12px,2.5vw,30px);
+  border-radius:15px 0 0 15px;
+  background:radial-gradient(ellipse at 32% 28%,#fffdf7,var(--product-wash) 60%,color-mix(in srgb,var(--product-wash),var(--product-accent) 17%));
+}
+.detail-formula-image .product-art { aspect-ratio:4/3; background:transparent; }
+.detail-formula-image img { padding:0; filter:drop-shadow(10px 12px 12px #63374c2a); }
+.detail-formula-image .product-art-caption { display:none; }
+.detail-formula-copy { align-self:center; padding:clamp(16px,3.6vw,44px); }
+.detail-formula h2 { margin:0 0 12px; font-size:clamp(1.45rem,3.2vw,2.5rem); line-height:1.25; letter-spacing:-.045em; }
+.detail-formula-description { max-width:42ch; margin:0; color:var(--muted); line-height:1.65; word-break:keep-all; }
+.detail-formula-points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1vw,10px); margin:20px 0 0; }
+.detail-formula-points > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:8px; padding:clamp(6px,1.35vw,15px); border-radius:8px; background:var(--product-wash); }
+.detail-formula-points dt { font-size:.8125rem; line-height:1.4; overflow-wrap:anywhere; }
+.detail-formula-points dd { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:4px; margin:0; font-size:clamp(1.2rem,3.1vw,2.65rem); font-weight:700; line-height:1.1; letter-spacing:-.045em; color:color-mix(in srgb,var(--product-accent),var(--ink) 40%); }
+.detail-formula-points dd span { font-size:.8125rem; letter-spacing:0; }
+.detail-editorial-layout { margin-top:clamp(32px,5vw,64px); }
+@media(max-width:640px) {
+  .detail-formula:has(.detail-formula-image) { grid-template-columns:minmax(0,1fr); }
+  .detail-formula-image { border-radius:15px 15px 0 0; }
+  .detail-formula-image .product-art { aspect-ratio:16/10; max-height:248px; }
+}
 @media(min-width:1000px) {
   .detail-editorial-layout:has(.purchase-summary) { display:grid; grid-template-columns:minmax(0,1fr) 220px; align-items:start; gap:32px; }
   .purchase-summary { display:grid; position:sticky; top:calc(96px + env(safe-area-inset-top)); gap:12px; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fffdf8; }
@@ -768,21 +876,11 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-chapter p { line-height:1.7; }
 .texture-chapter { padding-inline:clamp(16px,6vw,70px); background:linear-gradient(120deg,var(--product-wash,#f6e9ed),#fffaf2); scroll-margin-top:22px; }
 .texture-chapter p { font-size:clamp(1.2rem,2.6vw,2rem); margin:0 0 12px; letter-spacing:-.035em; }
-.texture-chapter-featured { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,280px); align-items:center; gap:16px clamp(16px,4vw,40px); }
 .texture-chapter .texture-fact { font-size:.9375rem; color:var(--muted); letter-spacing:0; }
-.texture-package { width:min(100%,280px); justify-self:center; margin:0; }
-.texture-package .product-art { aspect-ratio:4/3; border-radius:8px; background:radial-gradient(ellipse at 35% 20%,#fffdf8,var(--product-wash,#f6e9ed) 85%); }
-.texture-package .product-art img { padding:5%; }
-.texture-package .product-art-caption { display:none; }
-.texture-package figcaption { margin-top:6px; font-size:.8125rem; color:var(--muted); text-align:center; }
-@media(max-width:560px) {
-  .texture-chapter-featured { grid-template-columns:1fr; }
-  .texture-package { width:min(100%,230px); }
-}
-.detail-chapter .formula-highlights { margin:16px 0; grid-template-columns:repeat(3,minmax(0,1fr)); }
-.detail-chapter .formula-highlights > div { background:var(--product-wash,#f6e9ed); padding:clamp(8px,2vw,24px); }
-.detail-chapter .formula-highlights strong { font-size:clamp(1.1rem,3.4vw,2.3rem); color:var(--ink); overflow-wrap:anywhere; }
-.detail-chapter .formula-highlights span { font-size:.875rem; overflow-wrap:anywhere; text-wrap:balance; }
+.detail-routine-steps { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; list-style:none; }
+.detail-routine-steps li { display:flex; align-items:center; gap:6px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fffdf8; font-size:.875rem; }
+.detail-routine-steps li + li::before { content:"→" / ""; color:var(--muted); }
+.detail-routine-steps li:nth-child(2) { border-color:var(--product-accent); background:var(--product-wash); font-weight:700; }
 .detail-source-note { color:var(--muted); font-size:.875rem; }
 .detail-ingredient-faq { margin-top:20px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:#fffdf8; }
 .detail-ingredient-faq summary { min-height:44px; padding-block:12px; font-weight:600; cursor:pointer; }
@@ -794,7 +892,47 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-chapter .routine-facts dt,.detail-chapter .routine-facts dd,
 .detail-chapter details p { font-size:.94rem; overflow-wrap:anywhere; }
 .order-history-card { margin-top:18px; padding:clamp(14px,3vw,28px); border:1px solid var(--line); border-radius:8px; background:#fffdf8; overflow-wrap:anywhere; }
-.product-reviews { margin-top:clamp(24px,4vw,48px); scroll-margin-top:20px; }
+.product-reviews {
+  position:fixed;
+  inset:0 0 0 auto;
+  width:min(100%,32rem);
+  height:100dvh;
+  max-width:100%;
+  max-height:100dvh;
+  margin:0;
+  padding:0;
+  border:0;
+  border-inline-start:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  overflow:hidden;
+}
+.product-reviews[open] { display:flex; flex-direction:column; }
+.product-reviews::backdrop { background:rgb(47 37 36 / 40%); }
+html:has(.product-reviews[open]) { overflow:hidden; }
+.product-reviews-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-shrink:0;
+  gap:12px;
+  padding:calc(20px + env(safe-area-inset-top)) clamp(16px,4vw,28px) 16px;
+  border-bottom:1px solid var(--line);
+}
+.product-reviews-header h2 { margin:0 0 4px; font-size:1.45rem; letter-spacing:-.035em; }
+.product-reviews-header p { margin:0; color:var(--muted); }
+.product-reviews-content {
+  flex:1 1 auto;
+  min-height:0;
+  padding:16px clamp(16px,4vw,28px) calc(24px + env(safe-area-inset-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.product-reviews-content > p:first-child { margin-top:0; }
+@media(max-width:640px) {
+  .product-reviews { inset:auto 0 0; width:100%; height:auto; min-height:32dvh; max-height:calc(100dvh - 48px); border:0; border-radius:16px 16px 0 0; }
+  .product-reviews-header { padding-top:16px; }
+}
 .review-form { display:grid; justify-items:start; gap:13px; max-width:46rem; padding:clamp(14px,3vw,24px); border:1px solid var(--line); border-radius:12px; background:#fffdf8; }
 .review-form > label { display:grid; gap:7px; width:100%; font-size:.875rem; font-weight:600; }
 .review-form textarea,.review-form input[type=file] { min-width:0; width:100%; font:inherit; }
@@ -820,7 +958,8 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .review-photo-panel { padding:clamp(12px,3vw,22px); }
 .review-photo-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; }
 .review-photo-heading h3 { margin:0; font-size:1rem; }
-.review-photo-close { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:8px; background:transparent; cursor:pointer; }
+.review-dialog-close { display:grid; flex-shrink:0; place-items:center; width:44px; height:44px; border:0; border-radius:8px; background:transparent; cursor:pointer; }
+.review-dialog-close:hover { background:color-mix(in srgb,var(--line),transparent 40%); }
 .review-photo-expanded { display:block; width:100%; height:auto; max-height:calc(100dvh - 120px); object-fit:contain; }
 .review-more { margin-top:10px; }
 
@@ -875,7 +1014,7 @@ button:disabled { cursor:not-allowed; opacity:.5; }
   .campaign-play { top:8px; right:8px; }
   .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 10px; }
   .detail-layout { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:10px; }
-  .detail-image-stage .detail-art { max-height:220px; }
+  .detail-image-stage .detail-art { max-height:260px; }
   .detail-thumbnails { margin-top:6px; }
   .detail-copy { padding-top:12px; }
 }

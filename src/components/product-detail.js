@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ShoppingBag } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, MessageSquare, ShoppingBag } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "./cart-provider";
 import { formatPrice } from "../lib/products";
@@ -40,6 +40,8 @@ function SizeOption({ option, selected, checkoutReady }) {
 export function ProductDetail({ product: initialProduct, sizes, delivery, virtual, checkoutReady, reviewSlug }) {
   const [localProducts, setLocalProducts] = useState(null);
   const [reviewCount, setReviewCount] = useState(null);
+  const reviewsDialog = useRef(null);
+  const reviewsButton = useRef(null);
   const currentSizes = localProducts ? sizes.map((option) => ({
     ...option, ...localProducts.find(({ slug }) => slug === option.slug),
   })) : sizes;
@@ -79,10 +81,16 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
   const [imageIndex, setImageIndex] = useState(0);
   const activeImage = gallery[imageIndex] ?? gallery[0];
   const displayedPrice = linePrice(product, 1);
-  const usageOrder = "세안 → 세럼 → 보습제" + (code === "RNT" ? "" : " → 낮에는 자외선 차단제");
+  const routineSteps = ["세안", "세럼", "보습제", ...(code === "RNT" ? [] : ["낮에는 자외선 차단제"])];
   const textureDetails = guide?.textureDetails;
-  const texturePackage = gallery[1] || gallery[0];
+  const formulaImage = gallery[1] || gallery[0];
   const ranking = guide?.hwahaeRanking;
+  const showReviews = virtual || Boolean(reviewSlug);
+  const reviewButton = showReviews && <button ref={reviewsButton} className="detail-review-button" type="button"
+    aria-controls="reviews" aria-haspopup="dialog" onClick={() => reviewsDialog.current.showModal()}>
+    <MessageSquare size={16} aria-hidden="true" />
+    구매 후기{reviewCount !== null && ` ${reviewCount}개`}
+  </button>;
 
   return (
     <section className="detail-shell" style={{ "--product-accent": guide?.accent, "--product-wash": guide?.wash }}>
@@ -128,16 +136,15 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
         <div className="detail-copy">
           <p className="detail-code">{code} · {overseas ? "해외 전용" : "국내 판매"}{!overseas && ` · ${sizeLabel(product)}`}</p>
           <h1>{product.name}</h1>
-          <p className="detail-intro">{guide ? guide.summary.split(". ")[0].replace(/\.$/, "") + "." : product.description}</p>
+          <p className="detail-intro">{guide?.headline ?? product.description}</p>
           {guide && <dl className="detail-quick-facts">
-            <div><dt>핵심 성분</dt><dd>{guide.focus}</dd></div>
             <div><dt>처음 사용</dt><dd>{guide.timing} · {guide.frequency}</dd></div>
-            <div><dt>사용 순서</dt><dd>{usageOrder}</dd></div>
             {guide.texture && <div><dt>제형</dt><dd>{guide.texture}</dd></div>}
           </dl>}
           {overseas ? <div className="detail-purchase">
             <p className="detail-market-note">이 제품은 해외 전용으로 국내에서 판매하지 않습니다.</p>
             <Link className="button button-dark" href="/#products">국내 판매 세럼 보기</Link>
+            {reviewButton}
           </div> : <div className="detail-purchase">
             {currentSizes.length > 1 && <nav className="detail-sizes" aria-label="용량 선택">
               <h2>용량 선택</h2>
@@ -149,6 +156,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               {displayedPrice != null && <strong>{formatPrice(displayedPrice)}원</strong>}
               {displayedPrice != null && product.compareAtPrice > displayedPrice && <del>{formatPrice(product.compareAtPrice)}원</del>}
               <span className="detail-price-status">{unavailable || (virtual ? "가상 주문 가격 · 재고 있음" : "재고 있음")}</span>
+              {reviewButton}
             </div>
             {displayedPrice != null && <fieldset className="detail-bundle-options">
               <legend>수량별 상품 금액</legend>
@@ -176,7 +184,6 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             <div className="detail-purchase-links">
               <span>배송비 {delivery.shipping}</span>
               <a className="text-link" href="#detail-delivery" onClick={() => { document.getElementById("detail-delivery").open = true; }}>배송·교환·반품</a>
-              {reviewCount > 0 && <a className="text-link" href="#reviews">구매 후기 {reviewCount}개</a>}
             </div>
             <div className="detail-actions">
               <button className="button detail-add" type="button" disabled={!canAdd} onClick={() => { if (addItem(product, selectedQuantity)) setAdded(true); }}>
@@ -188,52 +195,54 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             {ready && canBuy && !canAdd && <p className="stock-note">이 용량은 장바구니에 최대 {maxQuantity}개까지 담을 수 있어요.</p>}
             {added && <p className="stock-note" role="status">장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link></p>}
           </div>}
-          {(guide || reviewSlug) && <nav className="detail-shortcuts" aria-label="상품 상세 바로가기">
-            {guide?.texture && <a href="#texture">제형</a>}
-            {guide && <a href="#ingredients">성분</a>}
-            {guide && <a href="#usage">사용법</a>}
-            {reviewSlug && <a href="#reviews">후기</a>}
+          {guide && <nav className="detail-shortcuts" aria-label="상품 상세 바로가기">
+            <a href="#ingredients">성분</a>
+            <a href="#usage">사용법</a>
+            {guide.texture && <a href="#texture">제형</a>}
           </nav>}
         </div>
       </div>
+      {guide && <section id="ingredients" tabIndex={-1} className="detail-formula" aria-labelledby="detail-formula-heading">
+        {formulaImage && <div className="detail-formula-image">
+          <ProductArt imageUrl={formulaImage} category={product.category} code={code}
+            alt={`${product.name} ${sizeLabel(product)} 제품 구성`}
+            sizes="(max-width: 640px) 88vw, (max-width: 1100px) 38vw, 420px" />
+        </div>}
+        <div className="detail-formula-copy">
+          <h2 id="detail-formula-heading">핵심 성분과 함량</h2>
+          <p className="detail-formula-description">{guide.summary}</p>
+          <dl className="detail-formula-points">{guide.points.map(([amount, ingredient]) => <div key={ingredient}>
+            <dt>{ingredient.replace(" · IU/g", "")}</dt>
+            <dd>{amount === "CICA" ? "함유" : amount}{ingredient.endsWith("IU/g") && <span>IU/g</span>}</dd>
+          </div>)}</dl>
+          {guide.labelNote && <p className="detail-source-note">{guide.labelNote}</p>}
+          {guide.faq && <details className="detail-ingredient-faq">
+            <summary>{guide.faq[0]}</summary>
+            <p>{guide.faq[1]}</p>
+          </details>}
+        </div>
+      </section>}
       <div className="detail-editorial-layout">
         <div className="detail-editorial">
-          {guide?.texture && <section id="texture" tabIndex={-1} className={`detail-chapter texture-chapter${textureDetails && texturePackage ? " texture-chapter-featured" : ""}`}>
-            <div>
-              <h2>텍스처와 사용감</h2>
-              <p>{guide.texture} 세럼</p>
-              {textureDetails && <p className="texture-fact">{textureDetails.description}</p>}
-              <a className="text-link" href={textureDetails?.source || guide.ingredientsSource} target="_blank" rel="noreferrer">
-                {textureDetails ? "공식 제형 표기" : "공식 제품 설명"}
-              </a>
-            </div>
-            {textureDetails && texturePackage && <figure className="texture-package">
-              <ProductArt imageUrl={texturePackage} category={product.category} code={product.code}
-                alt={`${product.code} 제품 패키지`} sizes="(max-width: 560px) 68vw, 280px" />
-              <figcaption>제품 패키지</figcaption>
-            </figure>}
-          </section>}
           {guide && <section className="detail-chapter" id="usage" tabIndex={-1}>
             <h2>사용 순서와 주의사항</h2>
+            <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
+              {routineSteps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
             <dl className="routine-facts">
               <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
               <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
-              <div><dt>사용 순서</dt><dd>{usageOrder}</dd></div>
             </dl>
             <p>{guide.tip}</p><p>{guide.caution}</p>
             <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>
           </section>}
-          {guide && <section className="detail-chapter" id="ingredients" tabIndex={-1}>
-            <h2>핵심 성분과 함량</h2>
-            <div className="formula-highlights">{guide.points.map(([amount, ingredient]) => <div key={ingredient}>
-              <strong>{ingredient.endsWith("IU/g") ? `${amount} IU/g` : amount === "CICA" ? "함유" : amount}</strong>
-              <span>{ingredient.replace(" · IU/g", "")}</span>
-            </div>)}</div>
-            {guide.labelNote && <p className="detail-source-note">{guide.labelNote}</p>}
-            {guide.faq && <details className="detail-ingredient-faq">
-              <summary>{guide.faq[0]}</summary>
-              <p>{guide.faq[1]}</p>
-            </details>}
+          {guide?.texture && <section id="texture" tabIndex={-1} className="detail-chapter texture-chapter">
+            <h2>텍스처와 사용감</h2>
+            <p>{guide.texture} 세럼</p>
+            {textureDetails && <p className="texture-fact">{textureDetails.description}</p>}
+            <a className="text-link" href={textureDetails?.source || guide.ingredientsSource} target="_blank" rel="noreferrer">
+              {textureDetails ? "공식 제형 표기" : "공식 제품 설명"}
+            </a>
           </section>}
           <section className="detail-chapter">
             <h2>마리엔비 세럼 비교</h2>
@@ -289,7 +298,8 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
           <button className="button button-dark" type="button" onClick={buyNow}>{buyLabel}</button>
         </aside>}
       </div>
-      {reviewSlug && <ProductReviews slug={reviewSlug} onCountChange={setReviewCount} />}
+      {showReviews && <ProductReviews slug={reviewSlug} productName={product.name} productSlug={product.slug}
+        dialogRef={reviewsDialog} openerRef={reviewsButton} onCountChange={setReviewCount} />}
       <div className="detail-guide-navigation"><Link className="text-link" href="/#compare">6종 성분·사용법 비교하기 →</Link><Link className="text-link" href="/#routine">처음 시작하는 루틴 보기 →</Link></div>
     </section>
   );

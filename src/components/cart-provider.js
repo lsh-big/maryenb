@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import { apiFetch } from "../lib/client-api";
+import { addCartItems } from "../lib/cart-items";
 import { sizeLabel } from "../lib/product-market";
 import { linePrice, MAX_ORDER_QUANTITY } from "../lib/product-price";
 
@@ -106,14 +107,14 @@ function CartStore({ children, account, legacyId, loading }) {
   }
 
   function addItem(product, quantity = 1) {
-    if (!ready || !Number.isFinite(product.price) || product.price <= 0 || product.koreaSalesNote || !Number.isInteger(quantity) || quantity < 1) return false;
-    const current = latest.current;
-    const existing = current.find((item) => item.slug === product.slug);
-    const total = (existing?.quantity || 0) + quantity;
-    if (total > Math.min(product.stock, MAX_ORDER_QUANTITY)) return false;
-    const line = { id: product.id, slug: product.slug, name: product.name, volume: sizeLabel(product),
-      imageUrl: product.imageUrl, price: product.price, stock: product.stock, bundlePrices: product.bundlePrices, quantity: total };
-    save(existing ? current.map((item) => item.slug === product.slug ? line : item) : [...current, line]);
+    return addItems([{ product, quantity }]);
+  }
+
+  function addItems(selections) {
+    if (!ready) return false;
+    const next = addCartItems(latest.current, selections);
+    if (!next) return false;
+    save(next);
     return true;
   }
 
@@ -125,7 +126,7 @@ function CartStore({ children, account, legacyId, loading }) {
 
   const amounts = items.map((item) => linePrice(item, item.quantity));
   const value = {
-    items, ready, addItem, updateQuantity,
+    items, ready, addItem, addItems, updateQuantity,
     refreshInventory: () => setInventoryRevision((revision) => revision + 1),
     clearCart: () => save([]),
     removeItem: (id) => save(latest.current.filter((item) => item.id !== id)),

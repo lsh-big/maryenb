@@ -3,17 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { concerns, getRoutineCandidates } from "../data/product-guides";
+import { serumPairs } from "../data/serum-pairs";
 import { DomesticProductCard, ProductCard } from "./product-card";
 import { ProductArt } from "./product-art";
 import { apiFetch } from "../lib/client-api";
 import { familyCode, overseasOnly, sizeLabel } from "../lib/product-market";
 import catalog from "../data/products.json";
 
-const emptyAnswers = { concern: "", experience: "" };
-const experiences = [
-  { id: "new", label: "처음이거나 오랜만이에요" },
-  { id: "used", label: "사용해 본 적 있어요" },
-];
 const comparisonTabs = [
   { id: "all", label: "6종 비교" },
   { id: "niacinamide", label: "나이아신아마이드" },
@@ -30,7 +26,7 @@ function Options({ name, label, options, onChange, selection }) {
   </fieldset>;
 }
 
-function SerumFacts({ product, sharedRoutine = false }) {
+function SerumFacts({ product }) {
   const { guide } = product;
   return <article className="serum-facts" style={{ "--product-wash": guide.wash, "--product-accent": guide.accent }}>
     <p className="serum-code">{product.code}</p>
@@ -45,10 +41,8 @@ function SerumFacts({ product, sharedRoutine = false }) {
           </span>
         ))}
       </dd></div>
-      {!sharedRoutine && <>
-        <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
-        <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
-      </>}
+      <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
+      <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
       <div><dt>판매 지역</dt><dd>{overseasOnly(product) ? "해외 전용 · 국내 판매 제외" : "국내 판매"}</dd></div>
       {!overseasOnly(product) && <div><dt>용량</dt><dd>{product.sizeLabels.join(" / ")}</dd></div>}
     </dl>
@@ -82,12 +76,7 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
   const [filter, setFilter] = useState("all");
   const [comparisonTab, setComparisonTab] = useState("all");
   const [niacinamideLevel, setNiacinamideLevel] = useState("1%");
-  const [answers, setAnswers] = useState(emptyAnswers);
-  const { concern, experience } = answers;
-
-  function updateAnswer(key, value) {
-    setAnswers((current) => ({ ...current, [key]: value }));
-  }
+  const [concern, setConcern] = useState("");
 
   function moveComparisonTab(event) {
     const index = comparisonTabs.findIndex(({ id }) => id === comparisonTab);
@@ -125,20 +114,18 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
   const guided = lineup.filter((p) => p.guide);
   const domesticGuides = guided.filter((product) => !overseasOnly(product));
   const domestic = domesticGuides.filter(({ guide }) => filter === "all" || guide.concerns.includes(filter));
+  const domesticByCode = new Map(domesticGuides.map((product) => [product.code, product]));
+  const availablePairs = serumPairs.filter(({ codes }) => codes.every((code) => domesticByCode.has(code)));
   const routineConcerns = concerns.filter(({ id }) => domesticGuides.some(({ guide }) => guide.concerns[0] === id));
-  const candidates = getRoutineCandidates(domesticGuides, concern, experience);
+  const candidates = getRoutineCandidates(domesticGuides, concern);
   const firstCandidateGuide = candidates[0]?.guide;
   const sharedCandidateRoutine = candidates.length > 1 && candidates.every(({ guide }) =>
     guide.timing === firstCandidateGuide.timing && guide.frequency === firstCandidateGuide.frequency);
-  const answered = Boolean(concern && experience);
   const concernLabel = routineConcerns.find(({ id }) => id === concern)?.label;
   const comparison = [...guided].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
-  const ancPair = comparison.filter(({ code }) => code === "ANC5" || code === "ANC10");
-  const hasAncPair = ancPair.length === 2;
-  const sharedRoutine = hasAncPair && ancPair[0].guide.timing === ancPair[1].guide.timing
-    && ancPair[0].guide.frequency === ancPair[1].guide.frequency;
   const domesticComparison = comparison.filter((product) => !overseasOnly(product));
-  const overseasComparison = comparison.filter((product) => overseasOnly(product) && (!hasAncPair || !ancPair.includes(product)));
+  const overseasComparison = comparison.filter(overseasOnly);
+  const hasAzelaicSerum = overseasComparison.some(({ code }) => code === "ANC5" || code === "ANC10");
   const matchingNiacinamide = guided.filter(({ guide }) => guide.points.some(
     ([amount, ingredient]) => ingredient === "나이아신아마이드" && amount === niacinamideLevel,
   ));
@@ -160,22 +147,47 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
 
     <section className="one-bottle" id="one-bottle" tabIndex={-1} aria-labelledby="one-bottle-title">
       <h2 id="one-bottle-title">마리엔비의 한 병 루틴</h2>
-      <p>피부 고민과 사용 경험에 맞춰 국내 판매 세럼을 살펴보세요.</p>
-      <Options name="routine-concern" label="가장 신경 쓰이는 피부 고민" options={routineConcerns} selection={concern} onChange={(value) => updateAnswer("concern", value)} />
-      <Options name="routine-experience" label="액티브 세럼 사용 경험" options={experiences} selection={experience} onChange={(value) => updateAnswer("experience", value)} />
-      <button className="button routine-reset" type="button" onClick={() => setAnswers(emptyAnswers)}>초기화</button>
+      <p>피부 고민에 맞춰 국내 판매 세럼을 살펴보세요.</p>
+      <Options name="routine-concern" label="가장 신경 쓰이는 피부 고민" options={routineConcerns} selection={concern} onChange={setConcern} />
+      <button className="button routine-reset" type="button" onClick={() => setConcern("")}>초기화</button>
       <div className="routine-result-heading" aria-live="polite">
-        {answered && (candidates.length
+        {concern && (candidates.length
           ? <h3>{concernLabel} 고민에서 살펴볼 세럼 {candidates.length}종</h3>
-          : <p>두 답변에 맞춰 후보를 좁힐 안내가 부족해요.</p>)}
+          : <p>선택한 피부 고민에 해당하는 국내 판매 세럼이 없습니다.</p>)}
       </div>
-      {answered && (candidates.length ? <>
+      {concern && (candidates.length ? <>
         {sharedCandidateRoutine && <p className="candidate-shared-usage">
           <strong>공통 사용 안내</strong> {firstCandidateGuide.timing} · {firstCandidateGuide.frequency}
         </p>}
         <div className="candidate-grid">{candidates.map((p) => <SerumCandidate key={p.slug} product={p} sharedRoutine={sharedCandidateRoutine} />)}</div>
       </> : <a className="text-link" href="#compare">6종 전체 비교하기 →</a>)}
     </section>
+
+    {availablePairs.length > 0 && <section className="serum-pair-section" id="serum-pairs" aria-labelledby="serum-pairs-title">
+      <h2 id="serum-pairs-title">피부 고민별 조합 추천</h2>
+      <p>고민이 두 가지라면, 각 고민에 맞는 세럼의 성분과 사용법을 비교해 보세요. 새 세럼은 한 번에 하나씩 시작하세요.</p>
+      <div className="candidate-grid">
+        {availablePairs.map(({ slug, title, codes }) => <article className="serum-facts serum-pair" key={slug}>
+          <h3>{title}</h3>
+          <ul className="serum-pair-products" role="list">
+            {codes.map((code) => {
+              const { slug, name, guide, imageUrl, category } = domesticByCode.get(code);
+              return <li key={code}>
+                <Link className="serum-pair-product" href={`/products/${slug}`}>
+                  <ProductArt imageUrl={imageUrl} category={category} code={code}
+                    sizes="(max-width: 760px) 45vw, (max-width: 1270px) 23vw, 275px" />
+                  <strong>{code} · {name}</strong>
+                </Link>
+                <span className="serum-pair-timing">{guide.timing}</span>
+              </li>;
+            })}
+          </ul>
+          <Link className="text-link" href={`/combinations/${slug}`} aria-label={`${codes.join(" + ")} 조합 자세히 보기`}>
+            조합 자세히 보기 →
+          </Link>
+        </article>)}
+      </div>
+    </section>}
 
     <section className="serum-comparison" id="compare" tabIndex={-1} aria-labelledby="compare-title"
       onFocus={(event) => { if (event.target === event.currentTarget) setComparisonTab("all"); }}>
@@ -193,13 +205,8 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
         <section className="overseas-lineup" id="overseas-products" aria-labelledby="overseas-title">
           <h3 id="overseas-title">해외 전용 세럼</h3>
           <p className="market-intro">비타민 C·아젤라익애씨드 세럼의 성분과 함량을 확인할 수 있습니다.</p>
-          {hasAncPair && <section className="anc-comparison" aria-labelledby="anc-comparison-title">
-            <h4 id="anc-comparison-title">ANC5와 ANC10 나란히 보기</h4>
-            {sharedRoutine && <p>공통 안내 · 사용 시간은 {ancPair[0].guide.timing}. 첫 사용은 {ancPair[0].guide.frequency} 시작하세요.</p>}
-            <div className="serum-facts-grid">{ancPair.map((p) => <SerumFacts key={p.slug} product={p} sharedRoutine={sharedRoutine} />)}</div>
-            <p className="guide-footnote">병풀 추출물 함량은 웹 안내와 제공 라벨이 달라 실제 포장의 최신 표시를 확인해 주세요.</p>
-          </section>}
           <div className="serum-facts-grid">{overseasComparison.map((p) => <SerumFacts key={p.slug} product={p} />)}</div>
+          {hasAzelaicSerum && <p className="guide-footnote">ANC5·ANC10의 병풀 추출물 함량은 웹 안내와 제공 라벨이 달라 실제 포장의 최신 표시를 확인해 주세요.</p>}
         </section>
       </div>
       <div role="tabpanel" id="compare-panel-niacinamide" aria-labelledby="compare-tab-niacinamide"

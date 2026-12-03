@@ -90,7 +90,6 @@ export const productGuides = {
     fullIngredients: "정제수, 나이아신아마이드, 프로판다이올, 글리세린, 1,2-헥산다이올, 징크피씨에이, 트라넥사믹애씨드, 알로에베라잎추출물, 하이드록시에틸셀룰로오스, 알란토인, 에틸헥실글리세린, 카페인, 부틸렌글라이콜, 말토덱스트린, 알부틴, 소듐하이알루로네이트, 녹차잎추출물, 약모밀추출물, 귀리추출물, 참깨추출물",
     headline: "유분·모공 고민에 산뜻한 루틴",
     summary: "번들거림과 눈에 띄는 모공이 신경 쓰일 때 살펴볼 세럼입니다. 나이아신아마이드 20%에 징크 PCA 2%, 트라넥사믹애씨드 2%를 더한 배합입니다.",
-    limitRoutineToExperienced: true,
     concerns: ["oil", "tone"], tags: ["번들거림", "모공 고민", "나이아신 20%"], accent: "#388982", wash: "#eaf7f4",
     focus: "나이아신아마이드 20%", texture: "가벼운 수분 베이스", timing: "제품 라벨에 따라", frequency: "하루 1회 또는 주 2~3회부터",
     points: [["20%", "나이아신아마이드"], ["2%", "징크 PCA"], ["2%", "트라넥사믹애씨드"]],
@@ -106,11 +105,11 @@ export const productGuides = {
   },
 };
 
-// The first concern is the guide?s primary use case. Secondary concerns remain
+// The first concern is the guide's primary use case. Secondary concerns remain
 // available in the catalog filter without displacing primary routine candidates.
-export function getRoutineCandidates(products, concern, experience) {
-  if (!concern || !experience) return [];
+export function getRoutineCandidates(products, concern) {
+  if (!concern) return [];
   return products
-    .filter(({ guide }) => guide.concerns[0] === concern && (!guide.limitRoutineToExperienced || experience === "used"))
+    .filter(({ guide }) => guide.concerns[0] === concern)
     .slice(0, 2);
 }
