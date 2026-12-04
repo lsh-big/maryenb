@@ -1020,6 +1020,7 @@ html:has(.product-reviews[open]) { overflow:hidden; }
 }
 @media(max-width:760px) {
   .campaign { display:grid; gap:16px; width:min(calc(100% - 32px),464px); }
+  .campaign-visual { aspect-ratio:1122/1402; }
   .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 10px; }
   .detail-layout { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:10px; }
   .detail-image-stage .detail-art { max-height:260px; }

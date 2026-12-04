@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ProductCollection } from "../components/product-collection";
 import { RoutineGuide } from "../components/routine-guide";
@@ -12,6 +12,14 @@ import { getVirtualProducts } from "../lib/virtual-db";
 import { storeCheckoutReady } from "../lib/payments";
 
 export const dynamic = "force-dynamic";
+
+const mobileCampaignImage = getImageProps({
+  src: "/images/homepage/mb-domestic-serum-routine-mobile.png",
+  alt: "",
+  width: 1122,
+  height: 1402,
+  sizes: "(max-width: 496px) calc(100vw - 32px), 464px",
+}).props;
 
 export default async function HomePage() {
   let products = [];
@@ -44,13 +52,18 @@ export default async function HomePage() {
           <p>국내 판매 세럼 3종 · 30ml / 60ml</p>
         </div>
         <div className="campaign-visual">
-          <Image
-            src="/images/homepage/mb-domestic-serum-routine.png"
-            alt="세안 후 거울 앞에서 볼을 가볍게 두드리는 모습과 마리엔비 RNT, TNA5, NTZ20 세럼"
-            fill
-            priority
-            sizes="(max-width: 496px) calc(100vw - 32px), (max-width: 760px) 464px, (max-width: 1232px) calc(100vw - 32px), 1200px"
-          />
+          <picture>
+            <source media="(max-width: 760px)" srcSet={mobileCampaignImage.srcSet ?? mobileCampaignImage.src}
+              sizes={mobileCampaignImage.sizes} width={mobileCampaignImage.width} height={mobileCampaignImage.height} />
+            <Image
+              src="/images/homepage/mb-domestic-serum-routine.png"
+              alt="세안 후 거울 앞에서 볼을 가볍게 두드리는 모습과 마리엔비 RNT, TNA5, NTZ20 세럼"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1232px) calc(100vw - 32px), 1200px"
+            />
+          </picture>
         </div>
         <div className="campaign-actions">
           <Link className="button button-dark" href="#products">국내 판매 세럼 3종 보기</Link>
