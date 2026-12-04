@@ -737,12 +737,11 @@ button:disabled { cursor:not-allowed; opacity:.5; }
   margin:clamp(16px,3vw,32px) auto 0;
 }
 .campaign-visual { position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:16px; background:#eee1d7; }
-.campaign-visual img { object-fit:cover; }
+.campaign-visual img { object-fit:contain; }
 .campaign-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; }
 .campaign-actions .button { padding-inline:16px; font-size:.9375rem; }
 .campaign-compare { display:inline-flex; align-items:center; min-height:44px; color:#48242d; font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
 @media(width > 760px) {
-  .campaign-copy { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .campaign-actions { position:absolute; inset:65% auto auto 3.8%; max-width:45%; }
 }
 .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 18px; }
@@ -1021,10 +1020,6 @@ html:has(.product-reviews[open]) { overflow:hidden; }
 }
 @media(max-width:760px) {
   .campaign { display:grid; gap:16px; width:min(calc(100% - 32px),464px); }
-  .campaign-copy h1 { margin:0; color:#48242d; font-size:clamp(28px,7.5vw,40px); line-height:1.2; letter-spacing:-.04em; word-break:keep-all; }
-  .campaign-copy p { margin:8px 0 0; color:var(--muted); }
-  .campaign-visual { aspect-ratio:3/4; }
-  .campaign-visual img { object-position:right center; }
   .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 10px; }
   .detail-layout { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:10px; }
   .detail-image-stage .detail-art { max-height:260px; }

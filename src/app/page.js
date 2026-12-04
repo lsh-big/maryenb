@@ -39,13 +39,9 @@ export default async function HomePage() {
   return (
     <>
       <section className="campaign" aria-labelledby="campaign-title">
-        <div className="campaign-copy">
+        <div className="sr-only">
           <h1 id="campaign-title">세안 후, 오늘의 피부에 맞는 한 병</h1>
           <p>국내 판매 세럼 3종 · 30ml / 60ml</p>
-        </div>
-        <div className="campaign-actions">
-          <Link className="button button-dark" href="#products">국내 판매 세럼 3종 보기</Link>
-          <Link className="campaign-compare" href="#compare">국내 세럼 성분 비교</Link>
         </div>
         <div className="campaign-visual">
           <Image
@@ -53,8 +49,12 @@ export default async function HomePage() {
             alt="세안 후 거울 앞에서 볼을 가볍게 두드리는 모습과 마리엔비 RNT, TNA5, NTZ20 세럼"
             fill
             priority
-            sizes="(max-width: 496px) calc(200vw - 64px), (max-width: 760px) 928px, (max-width: 1232px) calc(100vw - 32px), 1200px"
+            sizes="(max-width: 496px) calc(100vw - 32px), (max-width: 760px) 464px, (max-width: 1232px) calc(100vw - 32px), 1200px"
           />
+        </div>
+        <div className="campaign-actions">
+          <Link className="button button-dark" href="#products">국내 판매 세럼 3종 보기</Link>
+          <Link className="campaign-compare" href="#compare">국내 세럼 성분 비교</Link>
         </div>
       </section>
       <div className="section-shell shop-flow">
