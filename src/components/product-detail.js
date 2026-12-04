@@ -20,9 +20,9 @@ import catalog from "../data/products.json";
 
 const azelaicPair = catalog.filter(({ code }) => code === "ANC5" || code === "ANC10");
 const routineImages = {
-  RNT: { portrait: "/images/product-detail/rnt-routine.png", landscape: "/images/product-detail/rnt-routine-wide.png", mobilePhotoHeight: 1034 },
-  TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png", mobilePhotoHeight: 961 },
-  NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png", mobilePhotoHeight: 1030 },
+  RNT: { portrait: "/images/product-detail/rnt-routine.png", landscape: "/images/product-detail/rnt-routine-wide.png" },
+  TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png" },
+  NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png" },
 };
 
 function SizeOption({ option, selected, checkoutReady }) {
@@ -244,8 +244,18 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
           {guide && <section className="detail-chapter" id="usage" tabIndex={-1}>
             <h2>사용 순서와 주의사항</h2>
             <div className="detail-usage-layout">
+              <div className="detail-usage-copy">
+                <dl className="routine-facts">
+                  <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
+                  <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
+                </dl>
+                {guide.beforeFirstUse && <p className="detail-first-use"><strong>처음 사용 전</strong> {guide.beforeFirstUse}</p>}
+                <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
+                  {routineSteps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              </div>
               {routineImage && <figure className="detail-routine-image">
-                <picture style={{ "--routine-mobile-photo-height": routineImage.mobilePhotoHeight }}>
+                <picture>
                   <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
                     width={landscape.width} height={landscape.height} />
                   <Image
@@ -258,15 +268,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                 </picture>
                 {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
               </figure>}
-              <div className="detail-usage-copy">
-                <dl className="routine-facts">
-                  <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
-                  <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
-                </dl>
-                {guide.beforeFirstUse && <p className="detail-first-use"><strong>처음 사용 전</strong> {guide.beforeFirstUse}</p>}
-                <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
-                  {routineSteps.map((step) => <li key={step}>{step}</li>)}
-                </ol>
+              <div className="detail-usage-notes">
                 <p>{guide.tip}</p><p>{guide.caution}</p>
                 <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>
               </div>
