@@ -89,10 +89,10 @@ export default async function HomePage() {
 
       <section className="brand-note" id="brand">
         <Image
-          src="/images/homepage/mb-story-square-20261015.jpg"
+          src="/images/homepage/mb-story-rose-gel.webp"
           alt=""
-          width={720}
-          height={720}
+          width={900}
+          height={540}
           sizes="(max-width: 560px) calc(100vw - 44px), 300px"
           className="brand-story-image brand-lineup-image"
         />
