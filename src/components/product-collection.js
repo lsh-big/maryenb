@@ -71,7 +71,7 @@ function SerumCandidate({ product, sharedRoutine }) {
   </article>;
 }
 
-export function ProductCollection({ products, virtual, checkoutReady }) {
+export function ProductCollection({ products, virtual, checkoutReady, children }) {
   const [filter, setFilter] = useState("all");
   const [comparisonTab, setComparisonTab] = useState("all");
   const [niacinamideLevel, setNiacinamideLevel] = useState("1%");
@@ -139,6 +139,8 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
       {domestic.length ? <div className="product-grid domestic-grid">{domestic.map((product) => <DomesticProductCard key={product.code} product={product} checkoutReady={checkoutReady} />)}</div>
         : <p className="market-intro">선택한 피부 고민에 해당하는 국내 판매 세럼이 없습니다.</p>}
     </section>
+
+    {children}
 
     <section className="one-bottle" id="one-bottle" tabIndex={-1} aria-labelledby="one-bottle-title">
       <h2 id="one-bottle-title">마리엔비의 한 병 루틴</h2>

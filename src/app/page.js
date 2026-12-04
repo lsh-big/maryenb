@@ -71,18 +71,19 @@ export default async function HomePage() {
         </div>
       </section>
       <div className="section-shell shop-flow">
-        <section className="ingredient-note" aria-labelledby="ingredient-note-title">
-          <div>
-            <h2 id="ingredient-note-title">전성분 EWG 그린 등급</h2>
-            <p className="ingredient-note-source">마리엔비 공식 제품 안내</p>
-          </div>
-          <div className="ingredient-note-description">
-            <p className="ingredient-note-subtitle">민감 피부도 사용 가능한 저자극 포뮬러.</p>
-            <p>EWG 기준 1~2등급 ‘그린 등급’ 성분으로만 구성해, 민감 피부도 안심하고 사용할 수 있도록 설계했습니다.</p>
-            <a className="text-link" href="https://www.ewg.org/skindeep/understanding_skin_deep_ratings/">EWG 평가 기준 보기</a>
-          </div>
-        </section>
-        <ProductCollection products={products.map(serializeProduct)} virtual={virtual} checkoutReady={virtual || storeCheckoutReady()} />
+        <ProductCollection products={products.map(serializeProduct)} virtual={virtual} checkoutReady={virtual || storeCheckoutReady()}>
+          <section className="ingredient-note" aria-labelledby="ingredient-note-title">
+            <div>
+              <h2 id="ingredient-note-title">전성분 EWG 그린 등급</h2>
+              <p className="ingredient-note-source">마리엔비 공식 제품 안내</p>
+            </div>
+            <div className="ingredient-note-description">
+              <p className="ingredient-note-subtitle">민감 피부도 사용 가능한 저자극 포뮬러.</p>
+              <p>EWG 기준 1~2등급 ‘그린 등급’ 성분으로만 구성해, 민감 피부도 안심하고 사용할 수 있도록 설계했습니다.</p>
+              <a className="text-link" href="https://www.ewg.org/skindeep/understanding_skin_deep_ratings/">EWG 평가 기준 보기</a>
+            </div>
+          </section>
+        </ProductCollection>
       </div>
       <RoutineGuide />
 

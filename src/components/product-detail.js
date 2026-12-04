@@ -2,7 +2,7 @@
 
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { ArrowLeft, MessageSquare, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ChevronDown, MessageSquare, ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "./cart-provider";
@@ -45,6 +45,7 @@ function SizeOption({ option, selected, checkoutReady }) {
 export function ProductDetail({ product: initialProduct, sizes, delivery, virtual, checkoutReady, reviewSlug }) {
   const [localProducts, setLocalProducts] = useState(null);
   const [reviewCount, setReviewCount] = useState(null);
+  const [routineImageOpen, setRoutineImageOpen] = useState(false);
   const reviewsDialog = useRef(null);
   const reviewsButton = useRef(null);
   const currentSizes = localProducts ? sizes.map((option) => ({
@@ -254,20 +255,27 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                   {routineSteps.map((step) => <li key={step}>{step}</li>)}
                 </ol>
               </div>
-              {routineImage && <figure className="detail-routine-image">
-                <picture>
-                  <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
-                    width={landscape.width} height={landscape.height} />
-                  <Image
-                    src={routineImage.portrait}
-                    alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
-                    width={887}
-                    height={1774}
-                    sizes="(max-width: 436px) calc(100vw - 36px), 400px"
-                  />
-                </picture>
-                {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
-              </figure>}
+              {routineImage && <>
+                <button className="detail-routine-toggle" type="button" aria-expanded={routineImageOpen}
+                  aria-controls="routine-image" onClick={() => setRoutineImageOpen((open) => !open)}>
+                  {routineImageOpen ? "제품 이미지 접기" : "제품 이미지로 보기"}
+                  <ChevronDown size={18} aria-hidden="true" />
+                </button>
+                <figure className="detail-routine-image" id="routine-image" data-expanded={routineImageOpen}>
+                  <picture>
+                    <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
+                      width={landscape.width} height={landscape.height} />
+                    <Image
+                      src={routineImage.portrait}
+                      alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
+                      width={887}
+                      height={1774}
+                      sizes="(max-width: 436px) calc(100vw - 36px), 400px"
+                    />
+                  </picture>
+                  {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
+                </figure>
+              </>}
               <div className="detail-usage-notes">
                 <p>{guide.tip}</p><p>{guide.caution}</p>
                 <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>

@@ -6,7 +6,6 @@ import { ProductArt } from "./product-art";
 
 export function DomesticProductCard({ product, checkoutReady }) {
   const { guide, sizes } = product;
-  const supportingIngredients = guide.points.slice(1).map(([amount, ingredient]) => `${ingredient} ${amount}`).join(" · ");
   const selectionCriteria = guide.tags.slice(0, product.code === "RNT" ? 3 : 2).join(" · ");
 
   return <article className="product-card domestic-card" style={{ "--product-accent": guide.accent, "--product-wash": guide.wash }}>
@@ -17,16 +16,17 @@ export function DomesticProductCard({ product, checkoutReady }) {
       </div>
       <div className="product-card-info">
         <h3 className="product-name">{product.name}</h3>
-        <p className="product-ingredient">{supportingIngredients}</p>
         <p className="product-choice">{selectionCriteria}</p>
       </div>
     </Link>
     <ul className="product-size-links" aria-label={`${product.name} 용량별 상세`}>
       {sizes.map(({ slug, label, product: option }) => {
-        const price = option && linePrice(option, 1);
+        const price = option ? linePrice(option, 1) : null;
+        const priceLabel = price != null ? `${formatPrice(price)}원` : null;
         const status = purchaseStatus(option, checkoutReady);
-        const content = <><strong>{label}</strong>{price != null && <span>{formatPrice(price)}원</span>}{status && <small>{status}</small>}</>;
-        return <li key={slug}>{option ? <Link href={`/products/${slug}`} aria-label={`${product.name} ${label} 상세 보기${status ? ` · ${status}` : ""}`}>{content}</Link>
+        const content = <><strong>{label}</strong>{priceLabel && <span>{priceLabel}</span>}{status && <small>{status}</small>}</>;
+        const linkLabel = [`${product.name} ${label} 상세 보기`, priceLabel, status].filter(Boolean).join(" · ");
+        return <li key={slug}>{option ? <Link href={`/products/${slug}`} aria-label={linkLabel}>{content}</Link>
           : <span>{content}</span>}</li>;
       })}
     </ul>
