@@ -88,11 +88,13 @@ export const productGuides = {
   NTZ20: {
     ingredientsSource: "https://maryenb.co.kr/products/niacinamide-20-serum-1-fl-oz-ntz20",
     fullIngredients: "정제수, 나이아신아마이드, 프로판다이올, 글리세린, 1,2-헥산다이올, 징크피씨에이, 트라넥사믹애씨드, 알로에베라잎추출물, 하이드록시에틸셀룰로오스, 알란토인, 에틸헥실글리세린, 카페인, 부틸렌글라이콜, 말토덱스트린, 알부틴, 소듐하이알루로네이트, 녹차잎추출물, 약모밀추출물, 귀리추출물, 참깨추출물",
-    headline: "유분·모공 고민에 산뜻한 루틴",
+    headline: "유분·모공 고민 · 가벼운 수분 제형",
     summary: "번들거림과 눈에 띄는 모공이 신경 쓰일 때 살펴볼 세럼입니다. 나이아신아마이드 20%에 징크 PCA 2%, 트라넥사믹애씨드 2%를 더한 배합입니다.",
     concerns: ["oil", "tone"], tags: ["번들거림", "모공 고민", "나이아신 20%"], accent: "#388982", wash: "#eaf7f4",
     focus: "나이아신아마이드 20%", texture: "가벼운 수분 베이스", timing: "제품 라벨에 따라", frequency: "하루 1회 또는 주 2~3회부터",
     points: [["20%", "나이아신아마이드"], ["2%", "징크 PCA"], ["2%", "트라넥사믹애씨드"]],
+    routineSteps: ["세안 후 마른 피부", "세럼 1~2펌프", "보습제", "낮에는 자외선 차단제"],
+    beforeFirstUse: "귀 뒤나 팔 안쪽에 소량을 바르고 하루 정도 피부 반응을 살펴보세요. 불편함이 계속되면 사용을 중단하고 전문가와 상담하세요.",
     hwahaeRanking: {
       category: "모공 세럼",
       rank: 30,

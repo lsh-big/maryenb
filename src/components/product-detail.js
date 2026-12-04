@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowLeft, MessageSquare, ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -19,6 +19,11 @@ import { productGuides } from "../data/product-guides";
 import catalog from "../data/products.json";
 
 const azelaicPair = catalog.filter(({ code }) => code === "ANC5" || code === "ANC10");
+const routineImages = {
+  RNT: { portrait: "/images/product-detail/rnt-routine.png", landscape: "/images/product-detail/rnt-routine-wide.png" },
+  TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png" },
+  NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png" },
+};
 
 function SizeOption({ option, selected, checkoutReady }) {
   const price = linePrice(option, 1);
@@ -75,13 +80,25 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
   const guide = product.guide;
   const azelaic = azelaicPair.some((item) => item.code === code);
   const [added, setAdded] = useState(false);
+  function selectQuantity(value) {
+    setQuantity(value);
+    setAdded(false);
+  }
   const gallery = product.galleryUrls?.length
     ? product.galleryUrls
     : [product.imageUrl].filter(Boolean);
   const [imageIndex, setImageIndex] = useState(0);
   const activeImage = gallery[imageIndex] ?? gallery[0];
   const displayedPrice = linePrice(product, 1);
-  const routineSteps = ["세안", "세럼", "보습제", ...(code === "RNT" ? [] : ["낮에는 자외선 차단제"])];
+  const routineImage = routineImages[code];
+  const landscape = routineImage && getImageProps({
+    src: routineImage.landscape,
+    alt: "",
+    width: 1536,
+    height: 1024,
+    sizes: "(max-width: 940px) calc(100vw - 72px), 868px",
+  }).props;
+  const routineSteps = guide?.routineSteps ?? ["세안", "세럼", "보습제", ...(code === "RNT" ? [] : ["낮에는 자외선 차단제"])];
   const textureDetails = guide?.textureDetails;
   const formulaImage = gallery[1] || gallery[0];
   const ranking = guide?.hwahaeRanking;
@@ -139,7 +156,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
           <p className="detail-intro">{guide?.headline ?? product.description}</p>
           {guide && <dl className="detail-quick-facts">
             <div><dt>처음 사용</dt><dd>{guide.timing} · {guide.frequency}</dd></div>
-            {guide.texture && <div><dt>제형</dt><dd>{guide.texture}</dd></div>}
+            {guide.texture && code !== "NTZ20" && <div><dt>제형</dt><dd>{guide.texture}</dd></div>}
           </dl>}
           {overseas ? <div className="detail-purchase">
             <p className="detail-market-note">이 제품은 해외 전용으로 국내에서 판매하지 않습니다.</p>
@@ -165,7 +182,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                   const total = linePrice(product, count);
                   const regular = product.compareAtPrice * count;
                   return <button type="button" key={count} aria-pressed={canBuy && selectedQuantity === count} disabled={!canBuy || count > maxQuantity || total == null}
-                    onClick={() => { setQuantity(count); setAdded(false); }}>
+                    onClick={() => selectQuantity(count)}>
                     <span>{count}개</span>
                     <strong>{total == null ? "확인 중" : `${formatPrice(total)}원`}</strong>
                     {total != null && regular > total && <small><b>{Math.round(100 * (1 - total / regular))}%</b> <del>{formatPrice(regular)}원</del></small>}
@@ -176,7 +193,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             </fieldset>}
             {canBuy && <div className="detail-quantity">
               <div><span>수량</span>{inCart > 0 && <small>장바구니에 {inCart}개 담겨 있어요</small>}</div>
-              <QuantitySelector value={selectedQuantity} onChange={(value) => { setQuantity(value); setAdded(false); }} max={maxQuantity} label={`${product.name} 수량`} />
+              <QuantitySelector value={selectedQuantity} onChange={selectQuantity} max={maxQuantity} label={`${product.name} 수량`} />
             </div>}
             {canBuy && <div className="detail-selected-total" aria-live="polite">
               <span>선택 상품 금액 · {selectedQuantity}개</span><strong>{formatPrice(selectedTotal)}원</strong>
@@ -211,7 +228,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
         <div className="detail-formula-copy">
           <h2 id="detail-formula-heading">핵심 성분과 함량</h2>
           <p className="detail-formula-description">{guide.summary}</p>
-          <dl className="detail-formula-points">{guide.points.map(([amount, ingredient]) => <div key={ingredient}>
+          <dl className="detail-formula-points" data-product-code={code}>{guide.points.map(([amount, ingredient]) => <div key={ingredient}>
             <dt>{ingredient.replace(" · IU/g", "")}</dt>
             <dd>{amount === "CICA" ? "함유" : amount}{ingredient.endsWith("IU/g") && <span>IU/g</span>}</dd>
           </div>)}</dl>
@@ -226,6 +243,21 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
         <div className="detail-editorial">
           {guide && <section className="detail-chapter" id="usage" tabIndex={-1}>
             <h2>사용 순서와 주의사항</h2>
+            {routineImage && <figure className="detail-routine-image">
+              <picture>
+                <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
+                  width={landscape.width} height={landscape.height} />
+                <Image
+                  src={routineImage.portrait}
+                  alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
+                  width={887}
+                  height={1774}
+                  sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 712px) calc(100vw - 72px), 640px"
+                />
+              </picture>
+              {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
+            </figure>}
+            {guide.beforeFirstUse && <p className="detail-first-use"><strong>처음 사용 전</strong> {guide.beforeFirstUse}</p>}
             <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
               {routineSteps.map((step) => <li key={step}>{step}</li>)}
             </ol>
@@ -294,7 +326,8 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
           </section>
         </div>
         {canBuy && <aside className="purchase-summary" aria-label="선택 상품 요약">
-          <div><span>{sizeLabel(product)} · {selectedQuantity}개 상품 금액</span><strong>{formatPrice(selectedTotal)}원</strong></div>
+          <div className="purchase-summary-total"><span>{sizeLabel(product)} · {selectedQuantity}개 상품 금액</span><strong>{formatPrice(selectedTotal)}원</strong></div>
+          <QuantitySelector value={selectedQuantity} onChange={selectQuantity} max={maxQuantity} label="바로 구매 수량" />
           <button className="button button-dark" type="button" onClick={buyNow}>{buyLabel}</button>
         </aside>}
       </div>

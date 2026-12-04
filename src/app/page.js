@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ProductCollection } from "../components/product-collection";
 import { RoutineGuide } from "../components/routine-guide";
-import { CampaignFilm } from "../components/campaign-film";
 import { prisma } from "../lib/prisma";
 import { serializeProduct } from "../lib/products";
 import catalog from "../data/products.json";
@@ -39,24 +38,23 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="hero campaign">
-        <div className="hero-copy">
-          <h1>성분과 함량을 보고, <em>내 세럼을 고르세요.</em></h1>
-          <p className="hero-description">레티놀·트라넥삼산·나이아신아마이드 세럼을 비교하고 30ml와 60ml 중 골라보세요.</p>
+      <section className="campaign" aria-labelledby="campaign-title">
+        <div className="campaign-copy">
+          <h1 id="campaign-title">세안 후, 오늘의 피부에 맞는 한 병</h1>
+          <p>국내 판매 세럼 3종 · 30ml / 60ml</p>
         </div>
-        <div className="hero-actions">
-          <Link className="button button-dark" href="#products">국내 판매 세럼 보기</Link>
-          <Link className="hero-secondary" href="#compare">국내·해외 세럼 비교</Link>
+        <div className="campaign-actions">
+          <Link className="button button-dark" href="#products">국내 판매 세럼 3종 보기</Link>
+          <Link className="campaign-compare" href="#compare">국내·해외 세럼 비교</Link>
         </div>
-        <div className="hero-visual" id="brand-film">
+        <div className="campaign-visual">
           <Image
-            src="/images/homepage/mb-hero-lineup-studio.webp"
-            alt="마리엔비 세럼 6종: VNC15, ANC5, ANC10, RNT, TNA5, NTZ20"
+            src="/images/homepage/mb-domestic-serum-routine.png"
+            alt="세안 후 거울 앞에서 볼을 가볍게 두드리는 모습과 마리엔비 RNT, TNA5, NTZ20 세럼"
             fill
             priority
-            sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1360px) 57vw, 744px"
+            sizes="(max-width: 496px) calc(200vw - 64px), (max-width: 760px) 928px, (max-width: 1232px) calc(100vw - 32px), 1200px"
           />
-          <CampaignFilm />
         </div>
       </section>
       <div className="section-shell shop-flow">
