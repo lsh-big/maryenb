@@ -705,7 +705,6 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .product-price del { color:var(--muted); font-size:.75rem; }
 .product-sales-note { margin:0; color:var(--muted); font-size:.8125rem; }
 
-.overseas-lineup > .guide-footnote { margin:12px 0 0; }
 .serum-comparison .comparison-tabs { flex-wrap:nowrap; margin:14px 0 20px; }
 .serum-comparison .comparison-tabs button,
 .serum-comparison .comparison-levels button { min-height:44px; padding:7px 14px; font-size:.875rem; }
@@ -724,6 +723,10 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .serum-comparison .comparison-product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 14px; }
 @media(max-width:800px) {
   .serum-comparison .comparison-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 10px; }
+}
+@media(max-width:560px) {
+  .serum-comparison .serum-facts-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .serum-comparison .serum-facts { padding:16px; }
 }
 .order-summary > .text-link { display:inline-flex; align-items:center; min-height:44px; }
 
@@ -875,14 +878,26 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-routine-image { width:min(100%,868px); margin:0 auto clamp(20px,4vw,36px); }
 .detail-routine-image img { display:block; width:100%; height:auto; border-radius:12px; }
 .detail-routine-image figcaption { margin-top:8px; color:var(--muted); font-size:.875rem; }
-.detail-first-use { display:grid; gap:4px; margin:0 0 18px; padding:12px 16px; border-radius:8px; background:var(--product-wash); }
-@media(max-width:760px) {
-  .detail-routine-image { width:min(100%,640px); }
-}
+.detail-usage-copy .routine-facts { margin-bottom:16px; }
+.detail-first-use { display:grid; gap:4px; margin:0 0 16px; padding:12px 16px; border-radius:8px; background:var(--product-wash); }
 .detail-routine-steps { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; list-style:none; }
 .detail-routine-steps li { display:flex; align-items:center; gap:6px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fffdf8; font-size:.875rem; }
 .detail-routine-steps li + li::before { content:"→" / ""; color:var(--muted); }
 .detail-routine-steps li:nth-child(2) { border-color:var(--product-accent); background:var(--product-wash); font-weight:700; }
+@media(max-width:760px) {
+  .detail-usage-layout { display:grid; gap:20px; }
+  .detail-routine-image { order:1; width:min(100%,400px); margin:0 auto; }
+  .detail-routine-image picture { display:block; aspect-ratio:887 / var(--routine-mobile-photo-height); overflow:hidden; border-radius:12px; }
+  .detail-routine-image img { height:100%; object-fit:cover; object-position:center top; border-radius:0; }
+  .detail-usage-copy .routine-facts { padding:0 14px; border-radius:8px; background:var(--product-wash); }
+  .detail-usage-copy .routine-facts > div { grid-template-columns:4.5rem minmax(0,1fr); }
+  .detail-usage-copy .routine-facts > div:last-child { border-bottom:0; }
+  .detail-usage-copy .routine-facts dd { font-weight:650; }
+  .detail-routine-steps { display:grid; gap:8px; counter-reset:routine-step; }
+  .detail-routine-steps li { gap:10px; min-height:44px; padding:8px 12px; font-size:1rem; counter-increment:routine-step; }
+  .detail-routine-steps li::before { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--product-wash); color:var(--ink); font-size:.8125rem; font-weight:700; content:counter(routine-step) / ""; }
+  .detail-routine-steps li:nth-child(2)::before { background:#fffdf8; }
+}
 .detail-source-note { color:var(--muted); font-size:.875rem; }
 .detail-ingredient-faq { margin-top:20px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:#fffdf8; }
 .detail-ingredient-faq summary { min-height:44px; padding-block:12px; font-weight:600; cursor:pointer; }
@@ -1015,9 +1030,6 @@ html:has(.product-reviews[open]) { overflow:hidden; }
 }
 
 .market-intro { margin:10px 0 18px; color:var(--muted); line-height:1.55; }
-.overseas-lineup { margin-top:24px; padding:clamp(12px,3vw,24px); border:1px solid var(--line); border-radius:18px; background:#f5efeb; }
-.overseas-lineup > h3,.market-compare-title { margin:0; font-size:clamp(1.25rem,2.5vw,1.6rem); }
-.market-compare-title { margin:24px 0 12px; }
 .shop-flow #products { scroll-margin-top:0; }
 .domestic-filters { margin:0 0 12px; }
 .domestic-filters summary { width:fit-content; padding-block:12px; color:var(--rose); font-size:.875rem; cursor:pointer; }

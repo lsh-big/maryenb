@@ -20,9 +20,9 @@ import catalog from "../data/products.json";
 
 const azelaicPair = catalog.filter(({ code }) => code === "ANC5" || code === "ANC10");
 const routineImages = {
-  RNT: { portrait: "/images/product-detail/rnt-routine.png", landscape: "/images/product-detail/rnt-routine-wide.png" },
-  TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png" },
-  NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png" },
+  RNT: { portrait: "/images/product-detail/rnt-routine.png", landscape: "/images/product-detail/rnt-routine-wide.png", mobilePhotoHeight: 1034 },
+  TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png", mobilePhotoHeight: 961 },
+  NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png", mobilePhotoHeight: 1030 },
 };
 
 function SizeOption({ option, selected, checkoutReady }) {
@@ -243,30 +243,34 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
         <div className="detail-editorial">
           {guide && <section className="detail-chapter" id="usage" tabIndex={-1}>
             <h2>사용 순서와 주의사항</h2>
-            {routineImage && <figure className="detail-routine-image">
-              <picture>
-                <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
-                  width={landscape.width} height={landscape.height} />
-                <Image
-                  src={routineImage.portrait}
-                  alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
-                  width={887}
-                  height={1774}
-                  sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 712px) calc(100vw - 72px), 640px"
-                />
-              </picture>
-              {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
-            </figure>}
-            {guide.beforeFirstUse && <p className="detail-first-use"><strong>처음 사용 전</strong> {guide.beforeFirstUse}</p>}
-            <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
-              {routineSteps.map((step) => <li key={step}>{step}</li>)}
-            </ol>
-            <dl className="routine-facts">
-              <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
-              <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
-            </dl>
-            <p>{guide.tip}</p><p>{guide.caution}</p>
-            <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>
+            <div className="detail-usage-layout">
+              {routineImage && <figure className="detail-routine-image">
+                <picture style={{ "--routine-mobile-photo-height": routineImage.mobilePhotoHeight }}>
+                  <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
+                    width={landscape.width} height={landscape.height} />
+                  <Image
+                    src={routineImage.portrait}
+                    alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
+                    width={887}
+                    height={1774}
+                    sizes="(max-width: 436px) calc(100vw - 36px), 400px"
+                  />
+                </picture>
+                {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
+              </figure>}
+              <div className="detail-usage-copy">
+                <dl className="routine-facts">
+                  <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
+                  <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
+                </dl>
+                {guide.beforeFirstUse && <p className="detail-first-use"><strong>처음 사용 전</strong> {guide.beforeFirstUse}</p>}
+                <ol className="detail-routine-steps" role="list" aria-label="사용 순서">
+                  {routineSteps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+                <p>{guide.tip}</p><p>{guide.caution}</p>
+                <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>
+              </div>
+            </div>
           </section>}
           {guide?.texture && <section id="texture" tabIndex={-1} className="detail-chapter texture-chapter">
             <h2>텍스처와 사용감</h2>
@@ -286,7 +290,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               </div>)}</div>
               <p>두 제품 모두 {guide.frequency} 시작하는 것이 공식 안내입니다. 한 제품을 골라 사용하고 피부 반응을 확인하세요.</p>
             </div>}
-            <Link className="text-link detail-all-compare" href="/#compare">세럼 6종 비교 보기</Link>
+            <Link className="text-link detail-all-compare" href="/#compare">국내 세럼 비교 보기</Link>
           </section>
           {ranking && <section className="detail-ranking" aria-labelledby="detail-ranking-title">
             <div className="detail-ranking-art" aria-hidden="true">
@@ -333,7 +337,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
       </div>
       {showReviews && <ProductReviews slug={reviewSlug} productName={product.name} productSlug={product.slug}
         dialogRef={reviewsDialog} openerRef={reviewsButton} onCountChange={setReviewCount} />}
-      <div className="detail-guide-navigation"><Link className="text-link" href="/#compare">6종 성분·사용법 비교하기 →</Link><Link className="text-link" href="/#routine">처음 시작하는 루틴 보기 →</Link></div>
+      <div className="detail-guide-navigation"><Link className="text-link" href="/#compare">국내 세럼 성분·사용법 비교하기 →</Link><Link className="text-link" href="/#routine">처음 시작하는 루틴 보기 →</Link></div>
     </section>
   );
 }

@@ -33,7 +33,7 @@ export function DomesticProductCard({ product, checkoutReady }) {
   </article>;
 }
 
-export function ProductCard({ product, index = 0, ingredientPrefix = "", detailLabel = "상세 보기" }) {
+export function ProductCard({ product, index = 0, ingredientLabel, detailLabel = "상세 보기" }) {
   const overseas = overseasOnly(product);
   const unavailable = product.purchaseUnavailable ? "판매 준비 중"
     : product.stock < 1 ? "품절"
@@ -48,7 +48,7 @@ export function ProductCard({ product, index = 0, ingredientPrefix = "", detailL
         </div>
         <div className="product-card-info">
           <h3 className="product-name">{product.name}</h3>
-          <p className="product-ingredient">{ingredientPrefix}{product.guide?.focus || product.ingredients.split(" · ")[0]}</p>
+          <p className="product-ingredient">{ingredientLabel ?? (product.guide?.focus || product.ingredients.split(" · ")[0])}</p>
           <p className="product-volume">{overseas ? "해외 전용 · 국내 판매 제외" : `국내 판매 · ${product.sizeLabels?.join(" / ") || sizeLabel(product)}`}</p>
           {!overseas && <p className="product-price">
             <strong>{product.price == null ? formatPrice(null) : `${sizeLabel(product)} ${formatPrice(product.price)}원`}</strong>

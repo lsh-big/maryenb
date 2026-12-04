@@ -11,7 +11,7 @@ import { familyCode, overseasOnly, sizeLabel } from "../lib/product-market";
 import catalog from "../data/products.json";
 
 const comparisonTabs = [
-  { id: "all", label: "6종 비교" },
+  { id: "all", label: "전체 비교" },
   { id: "niacinamide", label: "나이아신아마이드" },
 ];
 const niacinamideLevels = ["1%", "3%", "20%"];
@@ -43,8 +43,7 @@ function SerumFacts({ product }) {
       </dd></div>
       <div><dt>사용 시간</dt><dd>{guide.timing}</dd></div>
       <div><dt>시작 빈도</dt><dd>{guide.frequency}</dd></div>
-      <div><dt>판매 지역</dt><dd>{overseasOnly(product) ? "해외 전용 · 국내 판매 제외" : "국내 판매"}</dd></div>
-      {!overseasOnly(product) && <div><dt>용량</dt><dd>{product.sizeLabels.join(" / ")}</dd></div>}
+      <div><dt>용량</dt><dd>{product.sizeLabels.join(" / ")}</dd></div>
     </dl>
     <Link className="text-link" href={`/products/${product.slug}`} aria-label={`${product.code} 상세 보기`}>상세 보기</Link>
   </article>;
@@ -111,8 +110,7 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
     const firstSize = sizes.find(({ product }) => product)?.product;
     return firstSize ? [{ ...firstSize, code, sizes, sizeLabels: sizes.map(({ label }) => label) }] : [];
   });
-  const guided = lineup.filter((p) => p.guide);
-  const domesticGuides = guided.filter((product) => !overseasOnly(product));
+  const domesticGuides = lineup.filter((product) => product.guide && !overseasOnly(product));
   const domestic = domesticGuides.filter(({ guide }) => filter === "all" || guide.concerns.includes(filter));
   const domesticByCode = new Map(domesticGuides.map((product) => [product.code, product]));
   const availablePairs = serumPairs.filter(({ codes }) => codes.every((code) => domesticByCode.has(code)));
@@ -122,11 +120,8 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
   const sharedCandidateRoutine = candidates.length > 1 && candidates.every(({ guide }) =>
     guide.timing === firstCandidateGuide.timing && guide.frequency === firstCandidateGuide.frequency);
   const concernLabel = routineConcerns.find(({ id }) => id === concern)?.label;
-  const comparison = [...guided].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
-  const domesticComparison = comparison.filter((product) => !overseasOnly(product));
-  const overseasComparison = comparison.filter(overseasOnly);
-  const hasAzelaicSerum = overseasComparison.some(({ code }) => code === "ANC5" || code === "ANC10");
-  const matchingNiacinamide = guided.filter(({ guide }) => guide.points.some(
+  const domesticComparison = [...domesticGuides].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
+  const matchingNiacinamide = domesticGuides.filter(({ guide }) => guide.points.some(
     ([amount, ingredient]) => ingredient === "나이아신아마이드" && amount === niacinamideLevel,
   ));
 
@@ -160,7 +155,7 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
           <strong>공통 사용 안내</strong> {firstCandidateGuide.timing} · {firstCandidateGuide.frequency}
         </p>}
         <div className="candidate-grid">{candidates.map((p) => <SerumCandidate key={p.slug} product={p} sharedRoutine={sharedCandidateRoutine} />)}</div>
-      </> : <a className="text-link" href="#compare">6종 전체 비교하기 →</a>)}
+      </> : <a className="text-link" href="#compare">국내 세럼 비교하기 →</a>)}
     </section>
 
     {availablePairs.length > 0 && <section className="serum-pair-section" id="serum-pairs" aria-labelledby="serum-pairs-title">
@@ -191,7 +186,7 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
 
     <section className="serum-comparison" id="compare" tabIndex={-1} aria-labelledby="compare-title"
       onFocus={(event) => { if (event.target === event.currentTarget) setComparisonTab("all"); }}>
-      <h2 id="compare-title">국내·해외 세럼 성분 비교</h2>
+      <h2 id="compare-title">국내 세럼 성분 비교</h2>
       <div className="concern-filters comparison-tabs" role="tablist" aria-label="세럼 비교 방식" onKeyDown={moveComparisonTab}>
         {comparisonTabs.map(({ id, label }) => (
           <button key={id} type="button" role="tab" id={`compare-tab-${id}`} aria-controls={`compare-panel-${id}`}
@@ -200,18 +195,11 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
         ))}
       </div>
       <div role="tabpanel" id="compare-panel-all" aria-labelledby="compare-tab-all" tabIndex={0} hidden={comparisonTab !== "all"}>
-        <h3 className="market-compare-title">국내 판매</h3>
         <div className="serum-facts-grid">{domesticComparison.map((p) => <SerumFacts key={p.slug} product={p} />)}</div>
-        <section className="overseas-lineup" id="overseas-products" aria-labelledby="overseas-title">
-          <h3 id="overseas-title">해외 전용 세럼</h3>
-          <p className="market-intro">비타민 C·아젤라익애씨드 세럼의 성분과 함량을 확인할 수 있습니다.</p>
-          <div className="serum-facts-grid">{overseasComparison.map((p) => <SerumFacts key={p.slug} product={p} />)}</div>
-          {hasAzelaicSerum && <p className="guide-footnote">ANC5·ANC10의 병풀 추출물 함량은 웹 안내와 제공 라벨이 달라 실제 포장의 최신 표시를 확인해 주세요.</p>}
-        </section>
       </div>
       <div role="tabpanel" id="compare-panel-niacinamide" aria-labelledby="compare-tab-niacinamide"
         tabIndex={0} hidden={comparisonTab !== "niacinamide"}>
-        <p className="comparison-intro">마리엔비 세럼 6종에 담긴 나이아신아마이드 함량을 비교해 보세요.</p>
+        <p className="comparison-intro">국내 판매 세럼의 나이아신아마이드 함량을 비교해 보세요.</p>
         <div className="concern-filters comparison-levels" role="group" aria-label="나이아신아마이드 함량">
           {niacinamideLevels.map((level) => (
             <button key={level} type="button" aria-pressed={niacinamideLevel === level}
@@ -221,7 +209,7 @@ export function ProductCollection({ products, virtual, checkoutReady }) {
         <p className="comparison-count" role="status">나이아신아마이드 {niacinamideLevel} · {matchingNiacinamide.length}종</p>
         <div className="product-grid comparison-product-grid">
           {matchingNiacinamide.map((product) => (
-            <ProductCard key={product.slug} product={product} ingredientPrefix="주성분 · " detailLabel="제품 보기" />
+            <ProductCard key={product.slug} product={product} ingredientLabel={`나이아신아마이드 ${niacinamideLevel}`} detailLabel="제품 보기" />
           ))}
         </div>
       </div>

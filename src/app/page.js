@@ -45,7 +45,7 @@ export default async function HomePage() {
         </div>
         <div className="campaign-actions">
           <Link className="button button-dark" href="#products">국내 판매 세럼 3종 보기</Link>
-          <Link className="campaign-compare" href="#compare">국내·해외 세럼 비교</Link>
+          <Link className="campaign-compare" href="#compare">국내 세럼 성분 비교</Link>
         </div>
         <div className="campaign-visual">
           <Image
