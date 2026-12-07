@@ -24,6 +24,11 @@ const routineImages = {
   TNA5: { portrait: "/images/product-detail/tna5-routine.png", landscape: "/images/product-detail/tna5-routine-wide.png" },
   NTZ20: { portrait: "/images/product-detail/ntz20-routine-v2.png", landscape: "/images/product-detail/ntz20-routine-wide-v2.png" },
 };
+const packagingGuides = {
+  RNT: { image: "/images/product-detail/rnt-packaging.webp", expiry: "2029년 9월" },
+  TNA5: { image: "/images/product-detail/tna5-packaging.webp", expiry: "2029년 9월" },
+  NTZ20: { image: "/images/product-detail/ntz20-packaging.webp", expiry: "2029년 8월" },
+};
 
 function SizeOption({ option, selected, checkoutReady }) {
   const price = linePrice(option, 1);
@@ -42,6 +47,46 @@ function SizeOption({ option, selected, checkoutReady }) {
     : <Link className="detail-size-option" href={`/products/${option.slug}`} scroll={false} aria-current={selected ? "page" : undefined}>{content}</Link>}</li>;
 }
 
+function SizePriceComparison({ sizes, quantity, checkoutReady }) {
+  const prices = sizes.map((option) => {
+    const label = sizeLabel(option);
+    const volume = Number(label?.match(/^(\d+(?:\.\d+)?)\s*ml$/i)?.[1]);
+    const total = linePrice(option, quantity);
+    const status = purchaseStatus(option, checkoutReady) ||
+      (quantity > option.stock ? `최대 ${option.stock}개 구매 가능` : "");
+    return {
+      slug: option.slug,
+      label,
+      total,
+      per10ml: total != null && volume > 0 ? Math.round(total * 10 / (volume * quantity)) : null,
+      status,
+    };
+  });
+
+  return <table className="detail-size-comparison">
+    <caption>용량별 가격 비교 · {quantity}개 기준</caption>
+    <thead>
+      <tr>
+        <td />
+        {prices.map(({ slug, label }) => <th key={slug} scope="col">{label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">상품 합계</th>
+        {prices.map(({ slug, total, status }) => <td key={slug}>
+          {total == null ? "—" : <strong>{formatPrice(total)}원</strong>}
+          {status && <small>{status}</small>}
+        </td>)}
+      </tr>
+      <tr>
+        <th scope="row">10ml당</th>
+        {prices.map(({ slug, per10ml }) => <td key={slug}>{per10ml == null ? "—" : `${formatPrice(per10ml)}원`}</td>)}
+      </tr>
+    </tbody>
+  </table>;
+}
+
 export function ProductDetail({ product: initialProduct, sizes, delivery, virtual, checkoutReady, reviewSlug }) {
   const [localProducts, setLocalProducts] = useState(null);
   const [reviewCount, setReviewCount] = useState(null);
@@ -54,6 +99,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
   const product = currentSizes.find(({ slug }) => slug === initialProduct.slug) ?? initialProduct;
   const code = familyCode(product.code);
   const overseas = overseasOnly(product);
+  const packaging = packagingGuides[code];
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_PAGES_DEMO !== "true") return;
     apiFetch("/api/products").then((r) => r.ok ? r.json() : null).then(setLocalProducts).catch(() => {});
@@ -170,6 +216,11 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                 {currentSizes.map((option) => <SizeOption key={option.slug} option={option} selected={option.slug === product.slug} checkoutReady={checkoutReady} />)}
               </ul>
             </nav>}
+            {packaging && <div className="detail-expiry">
+              <p>미개봉 유통기한 · <strong>{packaging.expiry}</strong></p>
+              <a className="text-link" href="#packaging">패키지·사용 기간 보기</a>
+              <small>생산 차수에 따라 달라질 수 있습니다.</small>
+            </div>}
             <div className="detail-price">
               {displayedPrice != null && <strong>{formatPrice(displayedPrice)}원</strong>}
               {displayedPrice != null && product.compareAtPrice > displayedPrice && <del>{formatPrice(product.compareAtPrice)}원</del>}
@@ -196,6 +247,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               <div><span>수량</span>{inCart > 0 && <small>장바구니에 {inCart}개 담겨 있어요</small>}</div>
               <QuantitySelector value={selectedQuantity} onChange={selectQuantity} max={maxQuantity} label={`${product.name} 수량`} />
             </div>}
+            {currentSizes.length > 1 && <SizePriceComparison sizes={currentSizes} quantity={selectedQuantity} checkoutReady={checkoutReady} />}
             {canBuy && <div className="detail-selected-total" aria-live="polite">
               <span>선택 상품 금액 · {selectedQuantity}개</span><strong>{formatPrice(selectedTotal)}원</strong>
             </div>}
@@ -315,6 +367,11 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             </div>
           </section>}
           <SkinComparison key={code} code={code} />
+          {packaging && <section id="packaging" tabIndex={-1} className="detail-chapter detail-packaging" aria-labelledby="detail-packaging-title">
+            <h2 id="detail-packaging-title">패키지·사용 기간 안내</h2>
+            <Image src={packaging.image} width={1060} height={1484} sizes="(max-width: 680px) calc(100vw - 36px), 620px"
+              alt={`${code} 라벨 제거 전후. 용기는 플라스틱, 라벨은 일반 쓰레기로 분리배출합니다. 파라벤·인공 색소·인공 향료 무첨가, 동물실험 반대, 비건 포뮬러 지향. 매일 사용 시 30ml는 약 1개월, 60ml는 약 2개월이며 사용량과 방법에 따라 달라질 수 있습니다.`} />
+          </section>}
           <section className="product-faq detail-chapter">
             <h2>{overseas ? "전성분과 라벨" : "전성분·배송·교환·반품"}</h2>
             <details>
