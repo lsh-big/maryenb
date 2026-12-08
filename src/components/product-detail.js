@@ -29,6 +29,20 @@ const packagingGuides = {
   TNA5: { image: "/images/product-detail/tna5-packaging.webp" },
   NTZ20: { image: "/images/product-detail/ntz20-packaging.webp" },
 };
+const formulaCampaigns = {
+  RNT: {
+    "30ml": "/images/product-detail/rnt-30ml-formula.webp",
+    "60ml": "/images/product-detail/rnt-60ml-formula.webp",
+  },
+  TNA5: {
+    "30ml": "/images/product-detail/tna5-30ml-formula.webp",
+    "60ml": "/images/product-detail/tna5-60ml-formula.webp",
+  },
+  NTZ20: {
+    "30ml": "/images/product-detail/ntz20-30ml-formula.webp",
+    "60ml": "/images/product-detail/ntz20-60ml-formula.webp",
+  },
+};
 
 function SizeOption({ option, selected, checkoutReady }) {
   const price = linePrice(option, 1);
@@ -147,6 +161,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
     sizes: "(max-width: 940px) calc(100vw - 72px), 868px",
   }).props;
   const routineSteps = guide?.routineSteps ?? ["세안", "세럼", "보습제"];
+  const formulaCampaign = formulaCampaigns[code]?.[sizeLabel(product)];
   const formulaImage = gallery[1] || gallery[0];
   const ranking = guide?.hwahaeRanking;
   const showReviews = virtual || Boolean(reviewSlug);
@@ -276,7 +291,10 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
         </div>
       </div>
       {guide && <section id="ingredients" tabIndex={-1} className="detail-formula" aria-labelledby="detail-formula-heading">
-        {formulaImage && <div className="detail-formula-image">
+        {formulaCampaign ? <div className="detail-formula-image detail-formula-campaign">
+          <Image src={formulaCampaign} alt={`${code} ${sizeLabel(product)} 세럼과 단상자`}
+            width={1280} height={960} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1192px) 38vw, 448px" />
+        </div> : formulaImage && <div className="detail-formula-image">
           <ProductArt imageUrl={formulaImage} category={product.category} code={code}
             alt={`${product.name} ${sizeLabel(product)} 제품 구성`}
             sizes="(max-width: 640px) 88vw, (max-width: 1100px) 38vw, 420px" />

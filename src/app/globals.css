@@ -811,6 +811,8 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-formula-image .product-art { aspect-ratio:4/3; background:transparent; }
 .detail-formula-image img { padding:0; filter:drop-shadow(10px 12px 12px #63374c2a); }
 .detail-formula-image .product-art-caption { display:none; }
+.detail-formula-campaign { overflow:hidden; padding:0; background:#f4ece3; }
+.detail-formula-campaign img { display:block; width:100%; height:auto; filter:none; }
 .detail-formula-copy { align-self:center; padding:clamp(16px,3.6vw,44px); }
 .detail-formula h2 { margin:0 0 12px; font-size:clamp(1.45rem,3.2vw,2.5rem); line-height:1.25; letter-spacing:-.045em; }
 .detail-formula-description { max-width:42ch; margin:0; color:var(--muted); line-height:1.65; word-break:keep-all; }
