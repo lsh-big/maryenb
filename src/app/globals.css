@@ -588,6 +588,13 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .combination-comparison { margin-top:clamp(24px,5vw,48px); }
 .combination-comparison p,.combination-summary p { color:var(--muted); line-height:1.6; }
 .combination-comparison .combination-retinol { margin-top:0; }
+.combination-routine { margin-top:clamp(24px,5vw,48px); }
+.combination-routine img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:16px; }
+.combination-routine > .text-link,.combination-routine summary { min-height:44px; }
+.combination-routine > .text-link { display:inline-flex; align-items:center; }
+.combination-routine details { border-top:1px solid var(--line); line-height:1.6; }
+.combination-routine summary { padding-block:10px; cursor:pointer; font-weight:600; }
+.combination-routine .routine-facts > div { grid-template-columns:minmax(80px,24%) minmax(0,1fr); }
 .combination-summary { position:sticky; top:110px; border:1px solid var(--line); border-radius:16px; background:#fffdf8; padding:clamp(16px,2vw,22px); }
 .combination-summary dl { display:grid; gap:10px; margin:0 0 16px; }
 .combination-summary dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }

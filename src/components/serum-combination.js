@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { linePrice, MAX_ORDER_QUANTITY } from "../lib/product-price";
 import { formatPrice } from "../lib/products";
 import { useCart } from "./cart-provider";
 import { ProductArt } from "./product-art";
+import { serumRoutineIntro, serumRoutineReminders } from "../data/serum-pairs";
 
 export function SerumCombination({ pair, groups, delivery, virtual, checkoutReady }) {
   const { addItems, items, ready } = useCart();
@@ -99,6 +101,24 @@ export function SerumCombination({ pair, groups, delivery, virtual, checkoutRead
           <p>새 세럼은 한 번에 하나씩 시작하세요. 제품별 상세 페이지에서 사용법과 주의사항을 확인할 수 있습니다.</p>
           {pair.codes.includes("RNT") && <p className="combination-retinol"><Link className="text-link"
             href={`/products/${selections.find(({ code }) => code === "RNT").product.slug}#usage`}>RNT 사용 전 주의사항 확인 →</Link></p>}
+        </section>
+
+        <section className="combination-routine" aria-labelledby="combination-routine">
+          <h2 id="combination-routine">아침·저녁 루틴 예시</h2>
+          <Image src={pair.routine.image} alt={`${pair.codes.join(" + ")} 아침·저녁 루틴 요약`}
+            width={1620} height={1275} sizes="(max-width: 760px) calc(100vw - 36px), 800px" />
+          <a className="text-link" href={pair.routine.image} target="_blank" rel="noreferrer">루틴 이미지 크게 보기</a>
+          <details>
+            <summary>루틴을 텍스트로 보기</summary>
+            <p>{serumRoutineIntro}</p>
+            <dl className="routine-facts">
+              {pair.routine.days.map(({ code, morning, evening }) => <div key={code}>
+                <dt>{code}를 쓰는 날</dt>
+                <dd><strong>아침</strong> {morning}<br /><strong>저녁</strong> {evening}</dd>
+              </div>)}
+            </dl>
+            {[...pair.routine.notes, ...serumRoutineReminders].map((note) => <p key={note}>{note}</p>)}
+          </details>
         </section>
       </section>
 
