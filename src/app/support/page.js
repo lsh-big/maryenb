@@ -103,17 +103,21 @@ export default function SupportPage() {
 
     <section className="support-section" id="contact" tabIndex={-1}>
       <h2>문의하기</h2>
-      {channels.length === 0 && <p>고객 문의 채널은 준비 중입니다.</p>}
-      {channels.length > 0 && hours && <p>응대 시간 · {hours}</p>}
-      <div className="support-inquiries">
-        {inquiries.map(([title, description]) => <section className="support-inquiry" key={title}>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          {channels.length > 0 && <div className="support-links">
-            {channels.map(([label, href]) => <a className="button button-dark" key={href} href={href}>{label}</a>)}
-          </div>}
-        </section>)}
-      </div>
+      {channels.length === 0 ? <div>
+        <p>고객 문의 채널은 준비 중입니다.</p>
+        <div className="support-links">
+          <a className="text-link" href="#product-use">상품·사용법 FAQ</a>
+          <Link className="text-link" href="/orders">주문·배송 조회</Link>
+        </div>
+      </div> : <>
+        {hours && <p>응대 시간 · {hours}</p>}
+        <div className="support-links">
+          {channels.map(([label, href]) => <a className="button button-dark" key={href} href={href}>{label}</a>)}
+        </div>
+        <ul className="support-usage">
+          {inquiries.map(([title, description]) => <li key={title}><strong>{title}</strong><p>{description}</p></li>)}
+        </ul>
+      </>}
     </section>
   </article>;
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
-import { ArrowRight } from "lucide-react";
 import { ProductCollection } from "../components/product-collection";
 import { RoutineGuide } from "../components/routine-guide";
 import { prisma } from "../lib/prisma";
@@ -75,7 +74,6 @@ export default async function HomePage() {
           <section className="ingredient-note" aria-labelledby="ingredient-note-title">
             <div>
               <h2 id="ingredient-note-title">전성분 EWG 그린 등급</h2>
-              <p className="ingredient-note-source">마리엔비 공식 제품 안내</p>
             </div>
             <div className="ingredient-note-description">
               <p className="ingredient-note-subtitle">민감 피부도 사용 가능한 저자극 포뮬러.</p>
@@ -85,7 +83,7 @@ export default async function HomePage() {
           </section>
         </ProductCollection>
       </div>
-      <RoutineGuide />
+      <RoutineGuide virtual={virtual} />
 
       <section className="brand-note" id="brand">
         <Image
@@ -103,22 +101,6 @@ export default async function HomePage() {
             돕는 성분 중심 스킨케어 브랜드입니다. 어떤 성분을 담았는지, 어떻게 시작하는지까지.
             확인한 정보를 바탕으로 한 병의 선택을 돕습니다.
           </p>
-          <a
-            className="text-link"
-            href="https://maryenb.co.kr/pages/brand-story-korean-skincare"
-            target="_blank"
-            rel="noreferrer"
-          >
-            브랜드 이야기 더 보기 <ArrowRight size={15} />
-          </a>
-          <div className="brand-social-links">
-            <a href="https://blog.naver.com/maryenb-skincare" target="_blank" rel="noreferrer">
-              공식 네이버 블로그
-            </a>
-            <a href="https://instagram.com/maryenb_official" target="_blank" rel="noreferrer">
-              공식 인스타그램
-            </a>
-          </div>
         </div>
       </section>
 

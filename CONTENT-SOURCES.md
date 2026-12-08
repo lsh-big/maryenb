@@ -29,7 +29,7 @@ RNT의 사용감은 확인된 설명이 없어 임의로 만들지 않았습니�
 
 `productGuides`의 `concerns` 첫 값은 공식 설명에서 우선 다루는 고민으로, 전체 고민 필터는 같은 배열의 값을 모두 사용합니다. 한 병 루틴은 우선 고민이 맞는 후보를 최대 두 병 보여줍니다. NTZ20은 공식 안내에서 고함량과 적은 횟수로 시작하는 점을 강조하므로 편집 기준으로 액티브 사용 경험이 있는 방문자에게만 후보로 표시합니다. 두 답변으로 후보를 좁히기 어려우면 전체 비교로 이동할 수 있습니다. 이 기준은 피부 적합성 판정이나 제품 농도 순위가 아닙니다.
 
-2026-11-18 공식 30ml 제품 페이지의 6종 전성분을 확인했습니다. `productGuides`의 `ingredientsSource`를 통해 각 원문을 확인할 수 있습니다. 상세에 공식 웹 전성분과 제공 라벨의 주요 성분·함량을 표시하며, 실판매 전 출고 제품 포장의 최신 표기와 대조해야 합니다.
+2026-11-18 아래 30ml 제품 페이지에서 6종의 전성분을 확인했습니다. 상품 상세에는 전성분과 제공 라벨의 주요 성분·함량을 표시하며, 실판매 전 출고 제품 포장의 최신 표기와 대조해야 합니다.
 
 - [VNC15 30ml](https://maryenb.com/products/vitamin-c-15-serum-1-fl-oz-vnc15)
 - [ANC5 30ml](https://maryenb.com/products/azelaic-acid-5-serum-1-fl-oz-anc5)
@@ -37,3 +37,4 @@ RNT의 사용감은 확인된 설명이 없어 임의로 만들지 않았습니�
 - [RNT 30ml](https://maryenb.com/products/retinol-5000-iu-serum-1-fl-oz-rnt)
 - [TNA5 30ml](https://maryenb.com/products/tranexamic-acid-5-serum-1-fl-oz-tna5)
 - [NTZ20 30ml](https://maryenb.co.kr/products/niacinamide-20-serum-1-fl-oz-ntz20)
+- [ANC5 제형 자료](https://maryenb.com/cdn/shop/files/amazon_ANC5_30ml_09.png?v=1751945378)

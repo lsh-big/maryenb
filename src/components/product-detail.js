@@ -146,7 +146,6 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
     sizes: "(max-width: 940px) calc(100vw - 72px), 868px",
   }).props;
   const routineSteps = guide?.routineSteps ?? ["세안", "세럼", "보습제", ...(code === "RNT" ? [] : ["낮에는 자외선 차단제"])];
-  const textureDetails = guide?.textureDetails;
   const formulaImage = gallery[1] || gallery[0];
   const ranking = guide?.hwahaeRanking;
   const showReviews = virtual || Boolean(reviewSlug);
@@ -171,7 +170,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               alt={`${product.name} ${sizeLabel(product)} 제품 사진`}
               className="detail-art"
               priority={activeImage === gallery[0]}
-              sizes="(max-width: 760px) 85vw, (max-width: 1200px) 45vw, 520px"
+              sizes="(max-width: 760px) 85vw, (max-width: 1200px) 50vw, 590px"
             />
           </div>
           {gallery.length > 1 && (
@@ -225,7 +224,6 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               {displayedPrice != null && <strong>{formatPrice(displayedPrice)}원</strong>}
               {displayedPrice != null && product.compareAtPrice > displayedPrice && <del>{formatPrice(product.compareAtPrice)}원</del>}
               <span className="detail-price-status">{unavailable || (virtual ? "가상 주문 가격 · 재고 있음" : "재고 있음")}</span>
-              {reviewButton}
             </div>
             {displayedPrice != null && <fieldset className="detail-bundle-options">
               <legend>수량별 상품 금액</legend>
@@ -243,18 +241,15 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               </div>
               {additionalPrice != null && <p className="detail-bundle-note">4개부터 추가 1개당 {formatPrice(additionalPrice)}원</p>}
             </fieldset>}
-            {canBuy && <div className="detail-quantity">
-              <div><span>수량</span>{inCart > 0 && <small>장바구니에 {inCart}개 담겨 있어요</small>}</div>
-              <QuantitySelector value={selectedQuantity} onChange={selectQuantity} max={maxQuantity} label={`${product.name} 수량`} />
+            {canBuy && <div className="detail-order-selection">
+              <div className="detail-quantity">
+                <div><span>수량</span>{inCart > 0 && <small>장바구니에 {inCart}개 담겨 있어요</small>}</div>
+                <QuantitySelector value={selectedQuantity} onChange={selectQuantity} max={maxQuantity} label={`${product.name} 수량`} />
+              </div>
+              <div className="detail-selected-total" aria-live="polite">
+                <span>상품 합계</span><strong>{formatPrice(selectedTotal)}원</strong>
+              </div>
             </div>}
-            {currentSizes.length > 1 && <SizePriceComparison sizes={currentSizes} quantity={selectedQuantity} checkoutReady={checkoutReady} />}
-            {canBuy && <div className="detail-selected-total" aria-live="polite">
-              <span>선택 상품 금액 · {selectedQuantity}개</span><strong>{formatPrice(selectedTotal)}원</strong>
-            </div>}
-            <div className="detail-purchase-links">
-              <span>배송비 {delivery.shipping}</span>
-              <a className="text-link" href="#detail-delivery" onClick={() => { document.getElementById("detail-delivery").open = true; }}>배송·교환·반품</a>
-            </div>
             <div className="detail-actions">
               <button className="button detail-add" type="button" disabled={!canAdd} onClick={() => { if (addItem(product, selectedQuantity)) setAdded(true); }}>
                 <ShoppingBag size={17} /> 장바구니 담기
@@ -264,7 +259,13 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             {canBuy && purchaseNote && <p className="detail-purchase-note">{purchaseNote}</p>}
             {ready && canBuy && !canAdd && <p className="stock-note">이 용량은 장바구니에 최대 {maxQuantity}개까지 담을 수 있어요.</p>}
             {added && <p className="stock-note" role="status">장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link></p>}
+            <div className="detail-purchase-links">
+              <span>배송비 {delivery.shipping}</span>
+              <a className="text-link" href="#detail-delivery" onClick={() => { document.getElementById("detail-delivery").open = true; }}>배송·교환·반품</a>
+              {reviewButton}
+            </div>
           </div>}
+          {!overseas && currentSizes.length > 1 && <SizePriceComparison sizes={currentSizes} quantity={selectedQuantity} checkoutReady={checkoutReady} />}
           {guide && <nav className="detail-shortcuts" aria-label="상품 상세 바로가기">
             <a href="#ingredients">성분</a>
             <a href="#usage">사용법</a>
@@ -330,17 +331,13 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               </>}
               <div className="detail-usage-notes">
                 <p>{guide.tip}</p><p>{guide.caution}</p>
-                <a className="text-link" href={guide.source} target="_blank" rel="noreferrer">공식 사용 안내</a>
               </div>
             </div>
           </section>}
           {guide?.texture && <section id="texture" tabIndex={-1} className="detail-chapter texture-chapter">
             <h2>텍스처와 사용감</h2>
             <p>{guide.texture} 세럼</p>
-            {textureDetails && <p className="texture-fact">{textureDetails.description}</p>}
-            <a className="text-link" href={textureDetails?.source || guide.ingredientsSource} target="_blank" rel="noreferrer">
-              {textureDetails ? "공식 제형 표기" : "공식 제품 설명"}
-            </a>
+            {guide.textureDescription && <p className="texture-fact">{guide.textureDescription}</p>}
           </section>}
           <section className="detail-chapter">
             <h2>마리엔비 세럼 비교</h2>
@@ -350,7 +347,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                 <strong>{code}</strong><span>{productGuides[code].focus}</span>
                 {code !== product.code && <Link className="text-link" href={`/products/${slug}`}>상세 보기</Link>}
               </div>)}</div>
-              <p>두 제품 모두 {guide.frequency} 시작하는 것이 공식 안내입니다. 한 제품을 골라 사용하고 피부 반응을 확인하세요.</p>
+              <p>두 제품 모두 {guide.frequency} 시작하세요. 한 제품을 골라 사용하고 피부 반응을 확인하세요.</p>
             </div>}
             <Link className="text-link detail-all-compare" href="/#compare">국내 세럼 비교 보기</Link>
           </section>
@@ -379,9 +376,8 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               <h3>제공 라벨의 주요 성분과 함량</h3>
               <p>{product.ingredients}</p>
               {guide?.fullIngredients && <>
-                <h3>공식 제품 페이지의 전성분</h3>
+                <h3>전성분</h3>
                 <p>{guide.fullIngredients}</p>
-                <a className="text-link" href={guide.ingredientsSource} target="_blank" rel="noreferrer">공식 전성분 원문</a>
               </>}
               <p>구매 전 실제 제품 포장의 최신 표시를 확인해 주세요.</p>
             </details>

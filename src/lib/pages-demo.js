@@ -66,12 +66,10 @@ export async function demoRequest(path, options = {}) {
     if (path === "/api/checkout") {
       const currentUser = user();
       if (!currentUser) return json({ error: "로그인 또는 게스트 입장 후 주문해 주세요." }, 401);
-      if (!methods.some((m) => m.id === body.method) || !body.consent || !Array.isArray(body.items) || !body.items.length || body.items.length > 30) throw new Error("주문 정보를 확인해 주세요.");
-      for (const key of ["name", "email", "phone", "postalCode", "address"]) {
-        if (typeof body.customer?.[key] !== "string" || !body.customer[key].trim() || body.customer[key].length > 200) throw new Error("배송 정보를 확인해 주세요.");
-      }
+      if (!methods.some((m) => m.id === body.method) || !Array.isArray(body.items) || !body.items.length || body.items.length > 30) throw new Error("주문 정보를 확인해 주세요.");
       const seen = new Set();
       const lines = body.items.map((item) => {
+        if (typeof item?.slug !== "string" || !Number.isInteger(item.quantity)) throw new Error("상품 수량을 확인해 주세요.");
         const product = database.products.find((p) => p.slug === item.slug && p.isActive);
         if (!product || product.koreaSalesNote || seen.has(item.slug) || product.stock < item.quantity) throw new Error("상품 수량 또는 재고를 확인해 주세요.");
         const total = linePrice(product, item.quantity);

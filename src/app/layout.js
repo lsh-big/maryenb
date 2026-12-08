@@ -18,12 +18,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const virtual = isVirtualDatabase();
   return (
     <html lang="ko">
       <body>
-        <AuthProvider><CartProvider>
+        <AuthProvider virtual={virtual}><CartProvider>
           <div className="announcement">
-            {isVirtualDatabase() ? "가상 쇼핑 체험 · 실제 결제 및 배송은 진행되지 않습니다" : "마리엔비 세럼"}
+            {virtual ? "가상 쇼핑 체험 · 실제 결제 및 배송은 진행되지 않습니다" : "마리엔비 세럼"}
           </div>
           <SiteHeader />
           <main>{children}</main>

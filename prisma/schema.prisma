@@ -19,6 +19,33 @@ enum OrderStatus {
   REFUND_PENDING
 }
 
+model AuthAccount {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  name         String
+  salt         String
+  passwordHash String
+  sessions     AuthSession[]
+}
+
+model AuthSession {
+  tokenHash String      @id
+  accountId String
+  expiresAt DateTime
+  account   AuthAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([accountId])
+}
+
+model AuthRateLimit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
 model Product {
   id            Int         @id @default(autoincrement())
   slug          String      @unique

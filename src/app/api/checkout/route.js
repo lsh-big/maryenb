@@ -18,24 +18,26 @@ export async function GET() {
 export async function POST(request) {
   if (!hasSameOrigin(request)) return Response.json({ error: "잘못된 요청입니다." }, { status: 403 });
   try {
+    const virtual = isVirtualDatabase();
     const user = await getUser();
-    if (!user || (user.guest && !isVirtualDatabase())) return Response.json({ error: "로그인 또는 게스트 입장 후 주문해 주세요." }, { status: 401 });
+    if (!user || (user.guest && !virtual)) return Response.json({ error: "로그인 또는 게스트 입장 후 주문해 주세요." }, { status: 401 });
     const body = await request.json();
     const { method, customer, items, consent } = body;
     if (!Object.hasOwn(paymentMethods, method)) throw new Error("결제수단을 선택해 주세요.");
-    if (!isVirtualDatabase() && !paymentReady(method)) return Response.json({ error: "이 결제수단은 가맹점 설정 후 이용할 수 있습니다." }, { status: 503 });
-    if (!consent || !customer || !Array.isArray(items) || !items.length || items.length > 30) throw new Error("주문 정보를 확인해 주세요.");
+    if (!virtual && !paymentReady(method)) return Response.json({ error: "이 결제수단은 가맹점 설정 후 이용할 수 있습니다." }, { status: 503 });
+    if (!Array.isArray(items) || !items.length || items.length > 30) throw new Error("주문 정보를 확인해 주세요.");
+    const seen = new Set();
+    for (const item of items) {
+      if (typeof item?.slug !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_ORDER_QUANTITY || seen.has(item.slug)) throw new Error("상품 수량을 확인해 주세요.");
+      seen.add(item.slug);
+    }
+    if (virtual) return Response.json(await createVirtualOrder(items, method, user.id));
+    if (consent !== true || !customer) throw new Error("주문 정보를 확인해 주세요.");
     for (const key of ["name", "email", "phone", "postalCode", "address"]) {
       if (typeof customer[key] !== "string" || !customer[key].trim() || customer[key].length > 200) throw new Error("배송 정보를 확인해 주세요.");
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email) || !/^\d{5}$/.test(customer.postalCode) || !/^[\d+() -]{9,20}$/.test(customer.phone)) throw new Error("이메일, 전화번호, 우편번호를 확인해 주세요.");
     if (customer.addressDetail && (typeof customer.addressDetail !== "string" || customer.addressDetail.length > 200)) throw new Error("상세주소를 확인해 주세요.");
-    const seen = new Set();
-    for (const item of items) {
-      if (typeof item.slug !== "string" || !/^[a-z0-9-]{1,100}$/.test(item.slug) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_ORDER_QUANTITY || seen.has(item.slug)) throw new Error("상품 수량을 확인해 주세요.");
-      seen.add(item.slug);
-    }
-    if (isVirtualDatabase()) return Response.json(await createVirtualOrder(items, method, user.id));
     const shippingFee = configuredShippingFee();
     const storeId = process.env.PORTONE_STORE_ID;
     const expiresAt = new Date(Date.now() + reservationDuration);
