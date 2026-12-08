@@ -63,7 +63,7 @@ export default function SupportPage() {
         </details>
         <details>
           <summary>세럼은 어떤 순서로 바르나요?</summary>
-          <p>세안 후 세럼을 바르고 보습제로 마무리하세요. 낮에는 마지막에 자외선 차단제를 사용하세요. 새 세럼은 작은 부위에서 먼저 시험해 보세요.</p>
+          <p>세안 후 세럼을 바르고 보습제로 마무리하세요. 새 세럼은 작은 부위에서 먼저 시험해 보세요.</p>
           <Link className="text-link" href="/#routine">아침·저녁 루틴 가이드</Link>
         </details>
         <details>

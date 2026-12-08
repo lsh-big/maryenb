@@ -875,6 +875,18 @@ button:disabled { cursor:not-allowed; opacity:.5; }
 .detail-routine-image { width:min(100%,868px); margin:0 auto clamp(20px,4vw,36px); }
 .detail-routine-image img { display:block; width:100%; height:auto; border-radius:12px; }
 .detail-routine-image figcaption { margin-top:8px; color:var(--muted); font-size:.875rem; }
+.detail-routine-art { position:relative; container-type:inline-size; }
+/* Match the start-frequency banner in each responsive RNT graphic. */
+.rnt-routine-frequency { position:absolute; inset:67.5% 9.1% auto; height:5%; display:grid; place-items:center; border-radius:999px; background:#802458; color:#fff; font-size:5.6cqw; font-weight:700; line-height:1; white-space:nowrap; }
+.detail-routine-directions { position:absolute; display:grid; place-items:center; font-size:4.7cqw; font-weight:700; line-height:1; white-space:nowrap; }
+.detail-routine-art[data-product-code="TNA5"] .detail-routine-directions { inset:86.9% 18.6% 8.2%; border-radius:999px; background:#eee5d8; color:#15334a; }
+.detail-routine-art[data-product-code="NTZ20"] .detail-routine-directions { inset:91.4% 19% 5.6%; background:#f8f1e9; color:#062422; }
+@media(width > 760px) {
+  .rnt-routine-frequency { inset:20.55% 1.65% auto 54.4%; height:9%; background:#82144f; font-size:3cqw; }
+  .detail-routine-directions { font-size:2.85cqw; }
+  .detail-routine-art[data-product-code="TNA5"] .detail-routine-directions { inset:65.8% 4.5% 25.4% 56.9%; }
+  .detail-routine-art[data-product-code="NTZ20"] .detail-routine-directions { inset:72% 6.5% 22% 60.5%; }
+}
 .detail-usage-copy .routine-facts { margin-bottom:16px; }
 .detail-usage-notes > p:first-child { margin-top:0; }
 .detail-first-use { display:grid; gap:4px; margin:0 0 16px; padding:12px 16px; border-radius:8px; background:var(--product-wash); }

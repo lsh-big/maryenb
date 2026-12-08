@@ -45,6 +45,7 @@ npm.cmd run build:pages
 - 기존 파일에 실제 운영 계정이 있다면, 운영 계정만 포함하도록 검토한 JSON을 백업한 뒤 `DB_MODE=real`과 대상 `DATABASE_URL`을 설정하고 `node scripts/import-auth-accounts.mjs <파일 경로>`를 실행하세요. 사용자 ID와 비밀번호 해시를 보존해 주문과 운영자 권한이 연결됩니다. 기존 세션 사용자는 다시 로그인해야 합니다.
 - 프록시가 외부에서 받은 값을 덮어쓴 뒤 단일 클라이언트 IP를 전달하는 헤더를 `AUTH_CLIENT_IP_HEADER`에 지정할 수 있습니다. 이 설정이 없으면 같은 동작의 요청이 공통 한도를 공유합니다. 계정별 한도는 별도로 적용됩니다. 배포 전 계정 복구 절차와 운영자 권한 부여·회수 기준을 정하세요.
 - 확인된 문의 이메일, 카카오톡 주소와 응대 시간을 `SUPPORT_EMAIL`, `SUPPORT_KAKAO_URL`, `SUPPORT_HOURS`에 설정합니다. 문의 주소가 없으면 고객지원에서 FAQ와 주문 조회를 안내합니다.
+- 판매 정책을 게시한 실판매 환경에서는 단순 변심 수령 후 7일 및 왕복 배송비 6,000원과 하자·계약 내용 불일치에 적용되는 별도 조건을 기본으로 안내합니다. 운영 조건이 다르면 `RETURN_TERMS`로 전체 교환·반품 안내를 설정합니다. [생활법령정보의 반품·환불 안내](https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=4&cciNo=1&cnpClsNo=2&csmSeq=835&menuType=onhunqna)
 
 ## 오픈 전에 받아야 할 자료와 검증
 

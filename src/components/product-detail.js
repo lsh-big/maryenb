@@ -26,8 +26,8 @@ const routineImages = {
 };
 const packagingGuides = {
   RNT: { image: "/images/product-detail/rnt-packaging.webp", expiry: "2029년 9월" },
-  TNA5: { image: "/images/product-detail/tna5-packaging.webp", expiry: "2029년 9월" },
-  NTZ20: { image: "/images/product-detail/ntz20-packaging.webp", expiry: "2029년 8월" },
+  TNA5: { image: "/images/product-detail/tna5-packaging.webp" },
+  NTZ20: { image: "/images/product-detail/ntz20-packaging.webp" },
 };
 
 function SizeOption({ option, selected, checkoutReady }) {
@@ -125,6 +125,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
   const additionalPrice = extraUnitPrice(product);
   const canAdd = ready && canBuy && inCart + selectedQuantity <= maxQuantity;
   const guide = product.guide;
+  const disclosure = guide?.disclosure;
   const azelaic = azelaicPair.some((item) => item.code === code);
   const [added, setAdded] = useState(false);
   function selectQuantity(value) {
@@ -145,7 +146,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
     height: 1024,
     sizes: "(max-width: 940px) calc(100vw - 72px), 868px",
   }).props;
-  const routineSteps = guide?.routineSteps ?? ["세안", "세럼", "보습제", ...(code === "RNT" ? [] : ["낮에는 자외선 차단제"])];
+  const routineSteps = guide?.routineSteps ?? ["세안", "세럼", "보습제"];
   const formulaImage = gallery[1] || gallery[0];
   const ranking = guide?.hwahaeRanking;
   const showReviews = virtual || Boolean(reviewSlug);
@@ -216,7 +217,8 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               </ul>
             </nav>}
             {packaging && <div className="detail-expiry">
-              <p>미개봉 유통기한 · <strong>{packaging.expiry}</strong></p>
+              {disclosure ? <p>사용기한 · {disclosure.expiry}</p>
+                : <p>미개봉 유통기한 · <strong>{packaging.expiry}</strong></p>}
               <a className="text-link" href="#packaging">패키지·사용 기간 보기</a>
               <small>생산 차수에 따라 달라질 수 있습니다.</small>
             </div>}
@@ -286,6 +288,7 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
             <dt>{ingredient.replace(" · IU/g", "")}</dt>
             <dd>{amount === "CICA" ? "함유" : amount}{ingredient.endsWith("IU/g") && <span>IU/g</span>}</dd>
           </div>)}</dl>
+          {guide.formulaNote && <p className="detail-source-note">{guide.formulaNote}</p>}
           {guide.labelNote && <p className="detail-source-note">{guide.labelNote}</p>}
           {guide.faq && <details className="detail-ingredient-faq">
             <summary>{guide.faq[0]}</summary>
@@ -315,22 +318,30 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
                   <ChevronDown size={18} aria-hidden="true" />
                 </button>
                 <figure className="detail-routine-image" id="routine-image" data-expanded={routineImageOpen}>
-                  <picture>
-                    <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
-                      width={landscape.width} height={landscape.height} />
-                    <Image
-                      src={routineImage.portrait}
-                      alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
-                      width={887}
-                      height={1774}
-                      sizes="(max-width: 436px) calc(100vw - 36px), 400px"
-                    />
-                  </picture>
+                  <div className="detail-routine-art" data-product-code={code}>
+                    <picture>
+                      <source media="(width > 760px)" srcSet={landscape.srcSet ?? landscape.src} sizes={landscape.sizes}
+                        width={landscape.width} height={landscape.height} />
+                      <Image
+                        src={routineImage.portrait}
+                        alt={`${code} 30ml 제품과 세안 후 세럼을 바르는 모습`}
+                        width={887}
+                        height={1774}
+                        sizes="(max-width: 436px) calc(100vw - 36px), 400px"
+                      />
+                    </picture>
+                    {code === "RNT" && <span className="rnt-routine-frequency" aria-hidden="true">{guide.timing} · {guide.frequency}</span>}
+                    {(code === "TNA5" || code === "NTZ20") && <span className="detail-routine-directions" aria-hidden="true">얼굴 전체에 고르게 펴 바르세요</span>}
+                  </div>
                   {sizeLabel(product) === "60ml" && <figcaption>이미지는 30ml 제품이며, 사용법은 60ml에도 동일합니다.</figcaption>}
                 </figure>
               </>}
               <div className="detail-usage-notes">
-                <p>{guide.tip}</p><p>{guide.caution}</p>
+                {guide.usageNotice ? <>
+                  <h3>{guide.usageNotice.title}</h3>
+                  {guide.usageNotice.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </> : <p>{guide.tip}</p>}
+                <p>{guide.caution}</p>
               </div>
             </div>
           </section>}
@@ -370,14 +381,27 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               alt={`${code} 라벨 제거 전후. 용기는 플라스틱, 라벨은 일반 쓰레기로 분리배출합니다. 파라벤·인공 색소·인공 향료 무첨가, 동물실험 반대, 비건 포뮬러 지향. 매일 사용 시 30ml는 약 1개월, 60ml는 약 2개월이며 사용량과 방법에 따라 달라질 수 있습니다.`} />
           </section>}
           <section className="product-faq detail-chapter">
-            <h2>{overseas ? "전성분과 라벨" : "전성분·배송·교환·반품"}</h2>
+            <h2>{disclosure ? "상품정보제공공시·배송·교환·반품" : overseas ? "전성분과 라벨" : "전성분·배송·교환·반품"}</h2>
             <details>
-              <summary>전성분 및 라벨 표기</summary>
-              <h3>제공 라벨의 주요 성분과 함량</h3>
-              <p>{product.ingredients}</p>
-              {guide?.fullIngredients && <>
-                <h3>전성분</h3>
-                <p>{guide.fullIngredients}</p>
+              <summary>{disclosure ? "상품정보제공공시 및 전성분" : "전성분 및 라벨 표기"}</summary>
+              {disclosure ? <dl className="routine-facts">
+                <div><dt>제품명</dt><dd>{disclosure.name}</dd></div>
+                <div><dt>용량</dt><dd>{disclosure.volume}</dd></div>
+                <div><dt>제품 주요 사양</dt><dd>{disclosure.skinType}</dd></div>
+                <div><dt>사용기한</dt><dd>{disclosure.expiry}</dd></div>
+                <div><dt>사용방법</dt><dd>{disclosure.directions}</dd></div>
+                <div><dt>전성분</dt><dd>{guide.fullIngredients}</dd></div>
+                <div><dt>제조국</dt><dd>{disclosure.country}</dd></div>
+                <div><dt>화장품 제조업자</dt><dd>{disclosure.manufacturer}</dd></div>
+                <div><dt>화장품 책임판매업자</dt><dd>{disclosure.responsibleSeller}</dd></div>
+                <div><dt>기능성 화장품 여부</dt><dd>{disclosure.functionalStatus}</dd></div>
+              </dl> : <>
+                <h3>제공 라벨의 주요 성분과 함량</h3>
+                <p>{product.ingredients}</p>
+                {guide?.fullIngredients && <>
+                  <h3>전성분</h3>
+                  <p>{guide.fullIngredients}</p>
+                </>}
               </>}
               <p>구매 전 실제 제품 포장의 최신 표시를 확인해 주세요.</p>
             </details>
