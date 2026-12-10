@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Sun, Moon, Sprout } from "lucide-react";
 
-export function RoutineGuide({ virtual }) {
+export function RoutineGuide() {
   return <section className="routine-section" id="routine"><div className="section-shell">
     <h2>루틴은 가볍게, 시작은 천천히.</h2><p className="guide-intro">나에게 필요한 세럼 한 병과 익숙한 기본 케어로 시작하세요.</p>
     <div className="routine-cards">
@@ -10,11 +10,23 @@ export function RoutineGuide({ virtual }) {
       <article><Moon size={25} strokeWidth={1.4} /><h3>저녁 루틴</h3><ol><li>세안 후 마른 피부 준비</li><li>제품별 시작 횟수에 맞춰 세럼 사용</li><li>보습제로 마무리</li></ol><p>RNT는 처음에 주 2회 정도, 저녁에만 소량을 사용하고 피부 반응을 확인하세요. 하루 1회인 세럼을 저녁에 한 번 더 바르지 마세요.</p></article>
     </div>
     <div className="routine-note"><strong>RNT를 고르셨다면</strong><p>임신·수유 중이거나 임신 계획이 있다면 사용하지 마세요. 다음 날 아침을 포함해 매일 아침 SPF 30 이상의 자외선 차단제를 발라 주세요.</p></div>
-    <div className="home-faq"><div><h2>선택 전에, 자주 묻는 이야기</h2><Link className="text-link" href="#compare">성분·사용법 비교로 돌아가기 →</Link></div><div>
-      <details><summary>VNC15·ANC5·ANC10을 국내에서 구매할 수 있나요?</summary><p>세 제품은 해외 전용으로 국내에서 판매하지 않습니다. 국내 판매 제품은 RNT·TNA5·NTZ20입니다.</p></details>
-      <details><summary>피부 고민별로 어떤 국내 제품을 살펴볼 수 있나요?</summary><p>고르지 않은 피부톤·잡티에는 TNA5, 유분·모공에는 NTZ20, 잔주름·피부결에는 RNT의 성분과 사용법을 살펴보세요.</p></details>
-      {virtual && <details><summary>회원가입 없이 구매 체험을 할 수 있나요?</summary><p>상품을 담고 주문서에서 비회원 가상 주문을 선택하세요. 상품과 금액을 확인한 뒤 결제수단을 골라 체험할 수 있습니다.</p></details>}
-      <details><summary>국내 판매 세럼은 어떤 용량이 있나요?</summary><p>RNT·TNA5·NTZ20 모두 30ml와 60ml로 판매됩니다. 상품 상세에서 용량을 선택해 사진과 가격 정보를 확인할 수 있습니다.</p></details>
+    <div className="home-faq"><div><h2>세럼 고르기 전에 궁금한 것들</h2><Link className="text-link" href="#compare">성분·사용법 비교로 돌아가기 →</Link></div><div>
+      <details>
+        <summary>세 가지 중에 제 피부 고민에는 뭐가 맞을까요?</summary>
+        <p>잔주름·피부결에는 RNT, 고르지 않은 피부톤·잡티에는 TNA5, 번들거림·모공에는 NTZ20의 성분과 사용법을 살펴보세요.</p>
+      </details>
+      <details>
+        <summary>지금 쓰는 스킨케어에 이 세럼을 추가해도 되나요?</summary>
+        <p>평소 쓰던 세안제와 보습제 사이에 새 세럼을 한 가지씩 추가해 보세요. 이미 레티놀이나 각질 관리 제품을 쓰고 있다면 세럼을 추가하기 전에 제품별 사용 시간과 주의사항을 확인해 주세요.</p>
+      </details>
+      <details>
+        <summary>처음 써보는데 30ml와 60ml 중 뭘 사는 게 좋을까요?</summary>
+        <p>처음이라면 30ml로 시작해 피부에 잘 맞는지 살펴보세요. 이미 꾸준히 쓰는 세럼이라면 60ml도 고려해 보세요. 상품 카드에서 두 용량의 가격을 비교할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>어떻게 가격 부담을 낮췄나요?</summary>
+        <p>마리앤비는 유료 광고를 최소화하고, 아낀 비용을 제품의 성분에 투자합니다. 덕분에 성분을 충분히 담으면서도 부담 없는 가격으로 제품을 선보일 수 있습니다.</p>
+      </details>
     </div></div>
   </div></section>;
 }

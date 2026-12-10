@@ -120,7 +120,6 @@ export function ProductCollection({ products, virtual, checkoutReady, children }
   const sharedCandidateRoutine = candidates.length > 1 && candidates.every(({ guide }) =>
     guide.timing === firstCandidateGuide.timing && guide.frequency === firstCandidateGuide.frequency);
   const concernLabel = routineConcerns.find(({ id }) => id === concern)?.label;
-  const domesticComparison = [...domesticGuides].sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
   const matchingNiacinamide = domesticGuides.filter(({ guide }) => guide.points.some(
     ([amount, ingredient]) => ingredient === "나이아신아마이드" && amount === niacinamideLevel,
   ));
@@ -197,7 +196,7 @@ export function ProductCollection({ products, virtual, checkoutReady, children }
         ))}
       </div>
       <div role="tabpanel" id="compare-panel-all" aria-labelledby="compare-tab-all" tabIndex={0} hidden={comparisonTab !== "all"}>
-        <div className="serum-facts-grid">{domesticComparison.map((p) => <SerumFacts key={p.slug} product={p} />)}</div>
+        <div className="serum-facts-grid">{domesticGuides.map((p) => <SerumFacts key={p.slug} product={p} />)}</div>
       </div>
       <div role="tabpanel" id="compare-panel-niacinamide" aria-labelledby="compare-tab-niacinamide"
         tabIndex={0} hidden={comparisonTab !== "niacinamide"}>

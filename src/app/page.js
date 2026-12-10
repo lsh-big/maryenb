@@ -83,7 +83,7 @@ export default async function HomePage() {
           </section>
         </ProductCollection>
       </div>
-      <RoutineGuide virtual={virtual} />
+      <RoutineGuide />
 
       <section className="brand-note" id="brand">
         <Image

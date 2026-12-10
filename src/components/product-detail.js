@@ -399,9 +399,9 @@ export function ProductDetail({ product: initialProduct, sizes, delivery, virtua
               alt={`${code} 라벨 제거 전후. 용기는 플라스틱, 라벨은 일반 쓰레기로 분리배출합니다. 파라벤·인공 색소·인공 향료 무첨가, 동물실험 반대, 비건 포뮬러 지향. 매일 사용 시 30ml는 약 1개월, 60ml는 약 2개월이며 사용량과 방법에 따라 달라질 수 있습니다.`} />
           </section>}
           <section className="product-faq detail-chapter">
-            <h2>{disclosure ? "상품정보제공공시·배송·교환·반품" : overseas ? "전성분과 라벨" : "전성분·배송·교환·반품"}</h2>
+            <h2>{overseas ? "전성분과 라벨" : "전성분·배송·교환·반품"}</h2>
             <details>
-              <summary>{disclosure ? "상품정보제공공시 및 전성분" : "전성분 및 라벨 표기"}</summary>
+              <summary>전성분 및 라벨 표기</summary>
               {disclosure ? <dl className="routine-facts">
                 <div><dt>제품명</dt><dd>{disclosure.name}</dd></div>
                 <div><dt>용량</dt><dd>{disclosure.volume}</dd></div>
